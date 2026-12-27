@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Relaciones entre los principales actores — retenciones</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1em; }
+    #mynetwork { width: 100%; height: 800px; border: 1px solid lightgray; }
+    .info { color: #666; font-size: 0.9em; margin-bottom: 0.5em; }
+    .leyenda { font-size: 0.95em; margin-bottom: 1em; }
+    div.vis-tooltip { white-space: pre-line; }
+  </style>
+  <script type="text/javascript"
+    src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Relaciones entre los principales actores — retenciones</h1>
+  <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6e7c68;margin:0 0 10px 0;max-width:760px">Cada nodo es un actor del d&iacute;a; las l&iacute;neas conectan a quienes aparecen juntos en las noticias. El color y grosor indican qu&eacute; tan relacionados est&aacute;n y si hay tensi&oacute;n entre ellos.</p>
+  <p class="info">24 actores · 32 relaciones. El grosor de la línea indica cuántas veces se repite la relación.</p>
+  <p class="leyenda"><span style="color:#e74c3c">&#9632;</span> Uno actúa sobre el otro (32 dibujadas / 295 detectadas)</p>
+  <div id="mynetwork"></div>
+  <script type="text/javascript">
+    var nodes = new vis.DataSet([
+  {
+    "id": 0,
+    "label": "ARGENTINA",
+    "value": 34,
+    "title": "ARGENTINA\nGrado: 34"
+  },
+  {
+    "id": 1,
+    "label": "MILEI",
+    "value": 19,
+    "title": "MILEI\nGrado: 19"
+  },
+  {
+    "id": 2,
+    "label": "RETENCIONES",
+    "value": 18,
+    "title": "RETENCIONES\nGrado: 18"
+  },
+  {
+    "id": 3,
+    "label": "CAMPO",
+    "value": 17,
+    "title": "CAMPO\nGrado: 17"
+  },
+  {
+    "id": 4,
+    "label": "SOCIEDAD RURAL ARGENTINA",
+    "value": 11,
+    "title": "SOCIEDAD RURAL ARGENTINA\nGrado: 11"
+  },
+  {
+    "id": 5,
+    "label": "PRESIDENTE",
+    "value": 11,
+    "title": "PRESIDENTE\nGrado: 11"
+  },
+  {
+    "id": 6,
+    "label": "CORTE",
+    "value": 9,
+    "title": "CORTE\nGrado: 9"
+  },
+  {
+    "id": 7,
+    "label": "AGRO",
+    "value": 9,
+    "title": "AGRO\nGrado: 9"
+  },
+  {
+    "id": 8,
+    "label": "FADA",
+    "value": 8,
+    "title": "FADA\nGrado: 8"
+  },
+  {
+    "id": 9,
+    "label": "ACEITERA GENERAL DEHEZA",
+    "value": 7,
+    "title": "ACEITERA GENERAL DEHEZA\nGrado: 7"
+  },
+  {
+    "id": 10,
+    "label": "ADUANA",
+    "value": 7,
+    "title": "ADUANA\nGrado: 7"
+  },
+  {
+    "id": 11,
+    "label": "CONGRESO",
+    "value": 7,
+    "title": "CONGRESO\nGrado: 7"
+  },
+  {
+    "id": 12,
+    "label": "SALTO",
+    "value": 6,
+    "title": "SALTO\nGrado: 6"
+  },
+  {
+    "id": 13,
+    "label": "EXPORTACIONES POR US$",
+    "value": 6,
+    "title": "EXPORTACIONES POR US$\nGrado: 6"
+  },
+  {
+    "id": 14,
+    "label": "BOLSA DE COMERCIO",
+    "value": 5,
+    "title": "BOLSA DE COMERCIO\nGrado: 5"
+  },
+  {
+    "id": 15,
+    "label": "EUROPA",
+    "value": 5,
+    "title": "EUROPA\nGrado: 5"
+  },
+  {
+    "id": 16,
+    "label": "BRASIL",
+    "value": 5,
+    "title": "BRASIL\nGrado: 5"
+  },
+  {
+    "id": 17,
+    "label": "CHINA",
+    "value": 5,
+    "title": "CHINA\nGrado: 5"
+  },
+  {
+    "id": 18,
+    "label": "CONFEDERACIONES RURALES ARGENTINAS",
+    "value": 4,
+    "title": "CONFEDERACIONES RURALES ARGENTINAS\nGrado: 4"
+  },
+  {
+    "id": 19,
+    "label": "JUSTICIA",
+    "value": 4,
+    "title": "JUSTICIA\nGrado: 4"
+  },
+  {
+    "id": 20,
+    "label": "CONINAGRO",
+    "value": 4,
+    "title": "CONINAGRO\nGrado: 4"
+  },
+  {
+    "id": 21,
+    "label": "FRIGERIO",
+    "value": 4,
+    "title": "FRIGERIO\nGrado: 4"
+  },
+  {
+    "id": 22,
+    "label": "SOJA",
+    "value": 4,
+    "title": "SOJA\nGrado: 4"
+  },
+  {
+    "id": 23,
+    "label": "SECRETARIA DE AGRICULTURA",
+    "value": 4,
+    "title": "SECRETARIA DE AGRICULTURA\nGrado: 4"
+  }
+]);
+    var edges = new vis.DataSet([
+  {
+    "from": 0,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → dejar → MILEI"
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → reivindicar → RETENCIONES"
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → permitir → CAMPO"
+  },
+  {
+    "from": 0,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → necesitar → EXPORTACIONES"
+  },
+  {
+    "from": 0,
+    "to": 16,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → llegar → BRASIL"
+  },
+  {
+    "from": 0,
+    "to": 16,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → registrar → BRASIL"
+  },
+  {
+    "from": 0,
+    "to": 16,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → creer → BRASIL"
+  },
+  {
+    "from": 0,
+    "to": 23,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → alcanzar → SECRETARIA DE AGRICULTURA"
+  },
+  {
+    "from": 1,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI → volver → RETENCIONES"
+  },
+  {
+    "from": 1,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI → afirmar → CAMPO"
+  },
+  {
+    "from": 1,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI → volver → CAMPO"
+  },
+  {
+    "from": 1,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI → volver → SOCIEDAD RURAL ARGENTINA"
+  },
+  {
+    "from": 2,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "RETENCIONES → permitir → FADA"
+  },
+  {
+    "from": 3,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CAMPO → ocupar → SOCIEDAD RURAL ARGENTINA"
+  },
+  {
+    "from": 4,
+    "to": 12,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOCIEDAD RURAL ARGENTINA → reconocer → SALTO"
+  },
+  {
+    "from": 4,
+    "to": 15,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOCIEDAD RURAL ARGENTINA → destacar → EUROPA"
+  },
+  {
+    "from": 5,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENTE → decir → MILEI"
+  },
+  {
+    "from": 5,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENTE → decir → RETENCIONES"
+  },
+  {
+    "from": 5,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENTE → plantear → EXPORTACIONES"
+  },
+  {
+    "from": 5,
+    "to": 15,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENTE → hablar → EUROPA"
+  },
+  {
+    "from": 5,
+    "to": 22,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENTE → señalar → SOJA"
+  },
+  {
+    "from": 6,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CORTE → dejar → ADUANA"
+  },
+  {
+    "from": 7,
+    "to": 11,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "AGRO → querer → CONGRESO"
+  },
+  {
+    "from": 8,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "FADA → revelar → ARGENTINA"
+  },
+  {
+    "from": 9,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ACEITERA GENERAL DEHEZA → pagar → ADUANA"
+  },
+  {
+    "from": 9,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ACEITERA GENERAL DEHEZA → pedir → ADUANA"
+  },
+  {
+    "from": 10,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ADUANA → llevar → CORTE"
+  },
+  {
+    "from": 18,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CONFEDERACIONES RURALES ARGENTINAS → recorrer → ARGENTINA"
+  },
+  {
+    "from": 19,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "JUSTICIA → ordenar → ACEITERA GENERAL DEHEZA"
+  },
+  {
+    "from": 19,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "JUSTICIA → declarar → ACEITERA GENERAL DEHEZA"
+  },
+  {
+    "from": 19,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "JUSTICIA → reconocer → ACEITERA GENERAL DEHEZA"
+  },
+  {
+    "from": 21,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "FRIGERIO → cuestionar → RETENCIONES"
+  }
+]);
+    var container = document.getElementById('mynetwork');
+    var data = { nodes: nodes, edges: edges };
+    var options = {
+      nodes: {
+        shape: 'dot',
+        scaling: { min: 8, max: 45 },
+        font: { size: 13, face: 'arial' }
+      },
+      edges: {
+        smooth: { type: 'continuous' },
+        scaling: { min: 1, max: 6 }
+      },
+      physics: {
+        stabilization: { iterations: 200 },
+        barnesHut: {
+          gravitationalConstant: -18000,
+          springLength: 130,
+          springConstant: 0.04
+        }
+      },
+      interaction: {
+        tooltipDelay: 100,
+        hover: true
+      }
+    };
+    var network = new vis.Network(container, data, options);
+  </script>
+</body>
+</html>

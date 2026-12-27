@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="alternate" hreflang="es" href="https://www.agroscope.com.ar/">
+  <link rel="alternate" hreflang="en" href="https://www.agroscope.com.ar/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.agroscope.com.ar/">
+  <script src="../lang.js"></script>
+  <title>AgroScope — Agribusiness Intelligence with Empirical Validation</title>
+  <meta name="description" content="Agro-industrial intelligence system: Argentine press (14 outlets), 31 external sources (USDA, FAO, NOAA, BCR, CFTC, Matba-Rofex) and ML models re-backtested daily. A 0–100 score per crop (being calibrated) every morning.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="AgroScope Intelligence">
+  <meta property="og:description" content="Agribusiness intelligence with empirical validation. 3 layers: press, external data and ML models re-backtested daily.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <img src="../logo-mark.svg" class="logo-mark" alt="AgroScope"><span class="logo-agro">Agro</span><span class="logo-scope">Scope</span>
+      </a>
+      <div class="nav-links">
+        <a href="#producto">Product</a>
+        <a href="#validacion">Validation</a>
+        <a href="#tecnologia">Technology</a>
+        <a href="#precios">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#demo" class="btn btn-sm btn-primary">Free demo</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <a href="../index.html" data-lang="es" hreflang="es" lang="es">ES</a>
+        <a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a>
+      </div>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Proprietary farm sector analysis system</p>
+        <h1>Agribusiness information, turned into <em>strategic intelligence</em>.</h1>
+        <p class="hero-sub">A proprietary system that integrates <strong>three layers</strong>: the Argentine press (14 outlets), 31 global data sources (USDA, FAO, NOAA, BCR, Matba-Rofex) and predictive models re-backtested daily. Actors, trends, risks and a 0–100 Score per crop (under calibration). All in 5 minutes every morning.</p>
+        <div class="hero-ctas">
+          <a href="#demo" class="btn btn-amber btn-lg">Request a free demo</a>
+          <a href="demo/diario/" class="btn-link-white">View a sample report →</a>
+        </div>
+        <p class="hero-note">7-day free trial. No credit card required.</p>
+      </div>
+      <div class="hero-diagram" aria-hidden="true">
+        <div class="hd-layers">
+          <div class="hd-layer hd-l1">
+            <div class="hd-layer-label">Layer 1 — Press corpus</div>
+            <div class="hd-layer-detail">14 ag outlets · NLP + SFL · actors and trends</div>
+          </div>
+          <div class="hd-connector">
+            <svg width="14" height="20" viewBox="0 0 14 20" fill="none"><line x1="7" y1="0" x2="7" y2="20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><polyline points="2,14 7,20 12,14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="hd-layer hd-l2">
+            <div class="hd-layer-label">Layer 2 — External data</div>
+            <div class="hd-layer-detail">31 sources: USDA · FAO · NOAA · BCR · Matba-Rofex</div>
+          </div>
+          <div class="hd-connector">
+            <svg width="14" height="20" viewBox="0 0 14 20" fill="none"><line x1="7" y1="0" x2="7" y2="20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><polyline points="2,14 7,20 12,14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="hd-layer hd-l3">
+            <div class="hd-layer-label">Layer 3 — Predictive signals</div>
+            <div class="hd-layer-detail">Validated signals · 4 ML models · daily backtest · <span style="white-space:nowrap">Score 0–100</span></div>
+          </div>
+          <div class="hd-output">
+            <div class="hd-output-label">Daily report · 5 minutes</div>
+            <div class="hd-crops">
+              <span>Soybeans</span><span>Corn</span><span>Wheat</span><span>Sunflower</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section section-gray" id="problema">
+    <div class="container">
+      <h2 class="section-title">Today the problem isn't a lack of information. <span class="highlight">It's the excess.</span></h2>
+      <div class="problem-list">
+        <div class="problem-item">
+          <div class="problem-num">01</div>
+          <div class="problem-body">
+            <h3>Fragmentation</h3>
+            <p>Dozens of news sites, repeated stories and partial views. No one has time to read everything, and reading is not the same as understanding.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">02</div>
+          <div class="problem-body">
+            <h3>No integrated analysis</h3>
+            <p>Quantitative data (prices, weather, trade) and press coverage are never read together. Without that integration, the context is always partial.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">03</div>
+          <div class="problem-body">
+            <h3>Deciding blind</h3>
+            <p>Critical decisions made with incomplete information. Opportunities that slip by. Risks that go unseen. Signals that exist but are not processed.</p>
+          </div>
+        </div>
+      </div>
+      <p class="section-quote">The result: information noise, wasted time and opportunities that arrive too late.</p>
+    </div>
+  </section>
+
+  <!-- SOLUCION -->
+  <section class="section" id="solucion">
+    <div class="container">
+      <h2 class="section-title">Three layers. <span class="highlight">One intelligence.</span></h2>
+      <p class="section-sub">We don't just collect news. We combine press, global data and empirically validated forecasting. The difference between reading headlines and understanding the market.</p>
+      <div class="layers-grid">
+        <div class="layer-card layer-card--green">
+          <div class="layer-card-header">
+            <span class="layer-tag">Layer 1</span>
+            <h3>Press corpus</h3>
+          </div>
+          <p>14 Argentine agro outlets analyzed with NLP and Systemic Functional Linguistics. Automatic extraction of actors, actions, trends and causal chains.</p>
+          <div class="layer-chips">
+            <span>14 AR outlets</span>
+            <span>NLP + SFL</span>
+            <span>+50 stories/day</span>
+          </div>
+        </div>
+        <div class="layer-card layer-card--blue">
+          <div class="layer-card-header">
+            <span class="layer-tag">Layer 2</span>
+            <h3>External data</h3>
+          </div>
+          <p>31 automated sources: prices, weather, trade, positioning and logistics.</p>
+          <div class="layer-chips">
+            <span>31 sources</span>
+            <span>USDA · FAO · BCR</span>
+            <span>Updated daily</span>
+          </div>
+        </div>
+        <div class="layer-card layer-card--amber">
+          <div class="layer-card-header">
+            <span class="layer-tag">Layer 3</span>
+            <h3>Predictive signals</h3>
+          </div>
+          <p>Quantitative signals validated against local prices by seasonal window. 4 ML models re-backtested daily. 0–100 score by crop (in calibration), with continuous daily validation.</p>
+          <div class="layer-chips">
+            <span>57–74% of price moves are local</span>
+            <span>15+ backtests</span>
+            <span>Score 0–100</span>
+          </div>
+        </div>
+        <div class="layer-card layer-card--earth">
+          <div class="layer-card-header">
+            <span class="layer-tag">Principle</span>
+            <h3>Methodological transparency</h3>
+          </div>
+          <p>We document what we predict well and what we don't. Every signal comes with its empirical evidence and margin of error. Scientific rigor as a competitive advantage, not as marketing.</p>
+          <div class="layer-chips">
+            <span>No empty promises</span>
+            <span>Documented limitations</span>
+            <span>Continuous calibration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFORME POR DENTRO -->
+  <section class="section section-deep" id="informe">
+    <div class="container">
+      <p class="deep-kick">What you get every morning</p>
+      <h2 class="section-title light">Inside <span class="highlight-light">the daily report</span>.</h2>
+      <p class="deep-lead">This isn't a headline roundup. It's the day in agribusiness, processed in layers, with an actionable read right at the top. This is what you open every morning:</p>
+      <div class="report-preview">
+        <div class="rp-panel rp-exec">
+          <span class="rp-tagline">Executive summary · example</span>
+          <h4 class="rp-h"><span class="rp-dot rp-dot-copper"></span>Today's read</h4>
+          <p>The focus was on <strong>export duties and weather</strong>. A narrative of pressure on margins is taking hold, with the Mesa de Enlace regaining prominence over technical actors.</p>
+          <p class="rp-muted">Monitoring sales timing is advisable: supply signals point to short-term bearish pressure on soybeans.</p>
+          <h4 class="rp-h rp-h2"><span class="rp-dot rp-dot-copper"></span>Today's actors</h4>
+          <div class="rp-chips"><span>National Government</span><span>Mesa de Enlace</span><span>Exporters</span><span>BCR</span></div>
+        </div>
+        <div class="rp-panel rp-score">
+          <h4 class="rp-h"><span class="rp-dot rp-dot-gold"></span>Today's score by crop <span style="opacity:.55;font-weight:500">(being calibrated)</span></h4>
+          <div class="rp-scores">
+            <div class="rp-row"><span class="rp-crop">Soybeans</span><span class="rp-track"><span class="rp-fill rp-up" style="width:72%"></span></span><span class="rp-arrow rp-aup">▲</span><span class="rp-val">72</span></div>
+            <div class="rp-row"><span class="rp-crop">Corn</span><span class="rp-track"><span class="rp-fill rp-flat" style="width:58%"></span></span><span class="rp-arrow rp-aflat">▬</span><span class="rp-val">58</span></div>
+            <div class="rp-row"><span class="rp-crop">Wheat</span><span class="rp-track"><span class="rp-fill rp-down" style="width:41%"></span></span><span class="rp-arrow rp-adown">▼</span><span class="rp-val">41</span></div>
+            <div class="rp-row"><span class="rp-crop">Sunflower</span><span class="rp-track"><span class="rp-fill rp-up" style="width:64%"></span></span><span class="rp-arrow rp-aup">▲</span><span class="rp-val">64</span></div>
+          </div>
+          <div class="rp-mini">
+            <div class="rp-mc"><div class="rp-ml rp-risk">⚠ Risk</div><div class="rp-mv">Tax changes on the government agenda</div></div>
+            <div class="rp-mc"><div class="rp-ml rp-opp">◆ Opportunity</div><div class="rp-mv">Volatility in Chicago soybeans opens a hedging window</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="deep-note">Each section combines the system's three layers. The 0–100 Score by crop (in calibration) and the predictors are available in the Corporate plan.</p>
+    </div>
+  </section>
+
+  <!-- QUE RECIBIS -->
+  <section class="section section-gray" id="producto">
+    <div class="container">
+      <h2 class="section-title">Three reports. Everything you need to know.</h2>
+      <div class="grid-3">
+        <div class="card-report">
+          <div class="card-badge">Daily</div>
+          <h3>Daily Report</h3>
+          <p class="card-tagline">Every morning in your inbox.</p>
+          <ul>
+            <li>0–100 predictive score by crop (being calibrated)</li>
+            <li>Key actors, actions and value chains (NLP)</li>
+            <li>Today's data: CBOT/FOB prices, NOAA weather, Matba-Rofex</li>
+            <li>Regulatory tracking and market signals</li>
+            <li>Strategic reading: what the press says, what the data say</li>
+          </ul>
+          <p class="card-meta">Reading time: 5 minutes</p>
+        </div>
+        <div class="card-report">
+          <div class="card-badge badge-amber">Weekly</div>
+          <h3>Weekly Report</h3>
+          <p class="card-tagline">The week's outlook on one page.</p>
+          <ul>
+            <li>Dominant trends in the press and quantitative data</li>
+            <li>Editorial radar: coverage compared across outlets</li>
+            <li>Map of institutional actors and their moves</li>
+            <li>Consolidated weekly data (prices, weather, BCR reserves)</li>
+            <li>Persistent signals and validated early warnings</li>
+          </ul>
+        </div>
+        <div class="card-report">
+          <div class="card-badge badge-blue">Monthly</div>
+          <h3>Monthly Report</h3>
+          <p class="card-tagline">Executive summary for your board.</p>
+          <ul>
+            <li>Consolidated sector sentiment for the month</li>
+            <li>Map of institutional actors and structural trends</li>
+            <li>Regulatory timeline and impact on external data</li>
+            <li>Monthly predictor performance (calibration)</li>
+            <li>Executive summary: methodology plus key decisions for the period</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIACION -->
+  <section class="section section-dark" id="diferenciacion">
+    <div class="container">
+      <h2 class="section-title light">It's not a news summary. It's <span class="highlight-light">intelligence</span>.</h2>
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Typical newsletter</th>
+              <th>Consultancy</th>
+              <th class="col-highlight">AgroScope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Update</td><td>Daily</td><td>Monthly</td><td class="col-highlight"><strong>Automated daily</strong></td></tr>
+            <tr><td>Media coverage</td><td>2–3</td><td>Variable</td><td class="col-highlight"><strong>+14 AR outlets</strong></td></tr>
+            <tr><td>Integrated external sources</td><td>No</td><td>Manual</td><td class="col-highlight"><strong>31 automated sources</strong></td></tr>
+            <tr><td>Actor analysis (NLP)</td><td>No</td><td>Manual</td><td class="col-highlight"><strong>Automatic</strong></td></tr>
+            <tr><td>Predictive models</td><td>No</td><td>No</td><td class="col-highlight"><strong>Yes (daily backtest)</strong></td></tr>
+            <tr><td>Empirical validation</td><td>No</td><td>No</td><td class="col-highlight"><strong>Yes (in-house backtest)</strong></td></tr>
+            <tr><td>Monthly cost</td><td>Free / low</td><td>USD 2,000+</td><td class="col-highlight"><strong>Free</strong></td></tr>
+            <tr><td>Reading time</td><td>10–15 min</td><td>30+ min</td><td class="col-highlight"><strong>5 minutes</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGIA -->
+  <section class="section" id="tecnologia">
+    <div class="container">
+      <h2 class="section-title">Intelligence engine, not manual editing</h2>
+      <p class="section-sub">What takes a team 2 hours to read, our engine analyzes before breakfast. Three integrated layers, updated 24 hours a day.</p>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <div class="tech-num">01</div>
+          <div class="tech-body">
+            <h4>Automated coverage</h4>
+            <p>+14 agri outlets, collected daily with no manual intervention</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">02</div>
+          <div class="tech-body">
+            <h4>External data integration</h4>
+            <p>31 automated sources: prices, weather, trade, speculation and logistics</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">03</div>
+          <div class="tech-body">
+            <h4>Actor identification</h4>
+            <p>Who does what, where and why — automatically extracted from each story</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">04</div>
+          <div class="tech-body">
+            <h4>Validated predictive signals</h4>
+            <p>Signals validated against local prices by seasonal window. 4 ML models re-backtested daily</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">05</div>
+          <div class="tech-body">
+            <h4>Power and agency analysis</h4>
+            <p>Who decides, who carries out, who is affected — with SFL (Functional Linguistics)</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">06</div>
+          <div class="tech-body">
+            <h4>Semantic search</h4>
+            <p>Finds patterns and relationships that text search misses</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">07</div>
+          <div class="tech-body">
+            <h4>Cause-and-effect links</h4>
+            <p>Detects links between events that human reading overlooks</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-num">08</div>
+          <div class="tech-body">
+            <h4>Ongoing empirical validation</h4>
+            <p>Backtests rerun daily, with a drift monitor. We document what works and what doesn't. No unvalidated promises.</p>
+          </div>
+        </div>
+      </div>
+      <p class="section-note">Built on real data from Argentine agriculture. More than 90 development iterations. Not a prototype.</p>
+    </div>
+  </section>
+
+  <!-- VALIDACION (nueva sección) -->
+  <section class="section section-validation" id="validacion">
+    <div class="container">
+      <div class="val-header">
+        <h2 class="val-title">Empirical validation.</h2>
+        <p class="val-sub">It's not a marketing claim: backtests on 540 days of real data, re-run daily. We publish what works and what has limits.</p>
+      </div>
+      <div class="val-auc-grid">
+        <div class="auc-card">
+          <div class="auc-crop">Argentine dynamics</div>
+          <div class="auc-value">57–74%</div>
+          <div class="auc-bar"><div class="auc-fill" style="width:74%"></div></div>
+          <div class="auc-label">of the price is local dynamics: exchange-rate gap, export duties, logistics, weather — what AgroScope monitors</div>
+        </div>
+        <div class="auc-card">
+          <div class="auc-crop">Local signals and Markets</div>
+          <div class="auc-value">5 markets</div>
+          <div class="auc-bar"><div class="auc-fill" style="width:100%"></div></div>
+          <div class="auc-label">we measure what happens in the Argentine market, Chicago, Brazil, China and India</div>
+        </div>
+        <div class="auc-card">
+          <div class="auc-crop">Corn ML model</div>
+          <div class="auc-value">0.64</div>
+          <div class="auc-bar"><div class="auc-fill" style="width:64%"></div></div>
+          <div class="auc-label">Current AUC in daily backtest — the model is revalidated every morning</div>
+        </div>
+        <div class="auc-card">
+          <div class="auc-crop">Typical residual</div>
+          <div class="auc-value">±4–9</div>
+          <div class="auc-bar"><div class="auc-fill" style="width:3%"></div></div>
+          <div class="auc-label">USD/t that Chicago doesn't explain at 3 weeks — where AgroScope adds value</div>
+        </div>
+      </div>
+      <div class="val-principles">
+        <div class="vp-item">
+          <div class="vp-num">15+</div>
+          <div class="vp-text">backtests run: Pearson, Granger, Engle-Granger, Johansen, VAR/FEVD and calibrated ML with cross-validation</div>
+        </div>
+        <div class="vp-item">
+          <div class="vp-num">540</div>
+          <div class="vp-text">days of validated history for each predictor on real Argentine market data (2024–2026)</div>
+        </div>
+        <div class="vp-item">
+          <div class="vp-num">0</div>
+          <div class="vp-text">unvalidated promises. Each signal includes its evidence, margin of error and documented limitations</div>
+        </div>
+      </div>
+      <p class="val-footnote">Every published signal passes three robustness filters: theoretical sign, statistical significance and robustness to controls. The models are re-backtested daily with an automatic drift monitor. Sources and specific models are shared with clients with an active subscription.</p>
+    </div>
+  </section>
+
+  <!-- PARA QUIEN -->
+  <section class="section section-gray" id="audiencias">
+    <div class="container">
+      <h2 class="section-title">Designed for agribusiness decision-makers</h2>
+      <div class="grid-2">
+        <div class="card-audience">
+          <div class="audience-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F4A33" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3>Agricultural and export companies</h3>
+          <p>An integrated view of press and external data for executive committees. 0–100 predictive score per crop (being calibrated) for commercial planning and hedging. Saves executives real time.</p>
+        </div>
+        <div class="card-audience">
+          <div class="audience-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F4A33" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Laboratories and input companies</h3>
+          <p>Competitive intelligence based on real data. Early detection of business opportunities. Tracking of regulations, scientific trends and key industry actors.</p>
+        </div>
+        <div class="card-audience">
+          <div class="audience-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F4A33" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Farmers and cooperatives</h3>
+          <p>All the key information (press, prices and predictive signals) summed up in 5 minutes. The same intelligence big companies use, at a farmer's scale.</p>
+        </div>
+        <div class="card-audience">
+          <div class="audience-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F4A33" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>Advisors and consultants</h3>
+          <p>A daily input for client advisory. Predictive score (in calibration) plus market context as a basis for informed recommendations. Adds value to your service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMEROS -->
+  <section class="section section-numbers" id="numeros">
+    <div class="container">
+      <h2 class="section-title">AgroScope by the numbers</h2>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-number">+14</div>
+          <div class="stat-label">farm media outlets analyzed daily</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">+31</div>
+          <div class="stat-label">integrated external data sources</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">4</div>
+          <div class="stat-label">ML models re-backtested daily</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">57–74%</div>
+          <div class="stat-label">of the price is local dynamics: exchange-rate gap, export duties, logistics, weather</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5 min</div>
+          <div class="stat-label">daily report reading time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">automated monitoring and continuous updates</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / SCOPES -->
+  <section class="section" id="precios">
+    <div class="container">
+      <h2 class="section-title">Three <span class="highlight">plans</span>. One system.</h2>
+      <p class="section-sub">AgroScope is a proprietary agribusiness analysis system. Each plan includes everything in the one before and adds another layer of depth. You choose how far your operation goes.</p>
+      <div class="grid-3 pricing-grid">
+
+        <div class="card-price">
+          <div class="scope-tag">Plan 1</div>
+          <div class="price-header">
+            <h3>Farmer</h3>
+            <div class="price">USD 0<span>/mo</span></div>
+            <p class="price-annual">USD 0/month on annual plan</p>
+          </div>
+          <ul>
+            <li>Daily report</li>
+            <li>Risk / opportunity analysis</li>
+            <li>Grain prices in context</li>
+            <li>Interactive web dashboard</li>
+            <li>1 user</li>
+          </ul>
+          <a href="#demo" class="btn btn-outline">Start free trial</a>
+        </div>
+
+        <div class="card-price card-price-featured">
+          <div class="price-badge">Recommended</div>
+          <div class="scope-tag">Plan 2</div>
+          <div class="price-header">
+            <h3>Professional</h3>
+            <div class="price">USD 0<span>/mo</span></div>
+            <p class="price-annual">USD 0/month on annual plan</p>
+          </div>
+          <ul>
+            <li class="feat-head">Everything in Farmer, plus:</li>
+            <li>Weekly and monthly report</li>
+            <li>Full press analysis (actors, trends)</li>
+            <li>10 external data sources</li>
+            <li>Up to 3 users</li>
+          </ul>
+          <a href="#demo" class="btn btn-primary">Start free trial</a>
+        </div>
+
+        <div class="card-price">
+          <div class="scope-tag">Plan 3</div>
+          <div class="price-header">
+            <h3>Corporate</h3>
+            <div class="price price-consult">Inquire</div>
+            <p class="price-annual">Tailored to your operation</p>
+          </div>
+          <ul>
+            <li class="feat-head">The full system, plus:</li>
+            <li>31 external data sources (all)</li>
+            <li>Predictors and 0–100 Score by crop (being calibrated)</li>
+            <li>Custom alerts and ad hoc reports</li>
+            <li>Unlimited users and dedicated support</li>
+          </ul>
+          <a href="#demo" class="btn btn-outline">Contact sales</a>
+        </div>
+
+      </div>
+      <p class="pricing-note">Farmer and Professional include a 7-day free trial, no card required. Annual billing: 2 months free. Cancel anytime.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-gray" id="faq">
+    <div class="container container-narrow">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>How does the free trial work?</summary>
+          <p>You sign up, choose your plan and receive the reports for 7 days at no cost. No credit card required. If it isn't for you, just don't continue.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which outlets do you analyze?</summary>
+          <p>14 Argentine agriculture outlets: Clarín Rural, La Nación Campo, Infocampo, Agrofy, Bichos de Campo, Infobae, TodoAgro, Agritotal, AgroClave, AgroVerdad, Noticias Agropecuarias, SerIndustria, MundoAgro and AgroSitio.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What external data sources do you use?</summary>
+          <p>31 domestic and international sources: official agencies, exchanges and markets. They update automatically at their own frequency.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do the three plans differ?</summary>
+          <p>It is the same system with different plans. <strong>Farmer</strong> (USD 0) delivers the daily report with risk/opportunity and prices: the pulse of the day. <strong>Professional</strong> (USD 0) adds the weekly and monthly reports, the full press analysis and 10 external data sources. <strong>Corporate</strong> (price on request) opens up the whole system: all 31 external sources, the predictors and the 0–100 Score by crop (under calibration). Each plan includes everything in the one before.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the 0–100 Score by crop?</summary>
+          <p>This is the daily synthesis that brings together the system's three layers: press discourse, external data and validated quantitative signals. A high Score indicates that most available signals point to a bullish direction; a low one, the opposite. It is being calibrated: it is published alongside its evidence and margin of error, with backtests rerun daily. It is not a trading recommendation — it is contextual intelligence to inform decisions. Available on the Corporate plan.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How are the predictors validated?</summary>
+          <p>Each signal is validated against the local price by seasonal window, with backtests on real data (2024–2026). Metrics: AUC (ROC curve), Pearson correlation, Granger test (causality), Engle-Granger/Johansen (cointegration) and cross-validated ML models. Every published signal passes three robustness filters (theoretical sign, statistical significance and robustness to controls), and backtests are rerun daily with automatic drift monitoring.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is it different from a newsletter?</summary>
+          <p>A newsletter informs. AgroScope integrates press coverage, global data and predictive models. We use specialized NLP, statistical analysis and empirical backtesting. We also honestly document what we can and cannot predict — something no newsletter does.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use AgroScope for my team?</summary>
+          <p>Yes. The Professional and Corporate plans include multiple users. The Corporate plan adapts to your company's specific needs.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I get the reports?</summary>
+          <p>By email every morning. Clear format, ready to read in 5 minutes. All plans include access to interactive web dashboards. The Corporate plan offers more comprehensive dashboards with specific searches and deeper analysis.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What if I'm not satisfied?</summary>
+          <p>Cancel at any time, with no penalty. And you can always write to us with feedback — we use it to improve the service.</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section section-dark section-cta" id="demo">
+    <div class="container">
+      <h2 class="section-title light">Stop reading more news. <span class="highlight-light">Start reading intelligence.</span></h2>
+      <p class="cta-sub">7-day free trial. No card. No commitment. Press, global data and validated forecasting — all in 5 minutes a day.</p>
+
+      <form class="demo-form" id="demo-form" name="demo" netlify data-netlify="true" method="POST">
+        <div class="form-row">
+          <input type="text" name="nombre" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Work email" required>
+        </div>
+        <input type="hidden" name="idioma" value="es">
+        <div class="form-row">
+          <input type="text" name="empresa" placeholder="Company">
+          <select name="cargo">
+            <option value="" disabled selected>Your role</option>
+            <option value="Director / Gerente">Director / Manager</option>
+            <option value="Asesor / Consultor">Advisor / Consultant</option>
+            <option value="Productor">Farmer</option>
+            <option value="Marketing / Comercial">Marketing / Sales</option>
+            <option value="Otro">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-amber btn-lg">Request a free demo</button>
+      </form>
+
+      <p class="cta-alt">Or write to us at <a href="mailto:contacto@agroscope.com.ar">contacto@agroscope.com.ar</a> for a personalized 15-minute demo.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="../logo-mark-dark.svg" class="logo-mark" alt=""><span class="logo-agro">Agro</span><span class="footer-scope">Scope</span></div>
+        <p>Empirically validated agroindustrial intelligence</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Home</a>
+        <a href="#producto">Product</a>
+        <a href="#validacion">Validation</a>
+        <a href="#precios">Prices</a>
+        <a href="#demo">Demo</a>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 AgroScope Intelligence. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.nav-toggle').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.querySelector('.nav-links').classList.remove('open');
+        }
+      });
+    });
+
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('toggle', function() {
+        if (this.open) {
+          document.querySelectorAll('.faq-item').forEach(other => {
+            if (other !== this) other.open = false;
+          });
+        }
+      });
+    });
+
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+
+<!-- agroscope-i18n: en; traducido desde index.html --></body>
+</html>

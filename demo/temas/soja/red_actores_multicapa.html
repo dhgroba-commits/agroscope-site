@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Relaciones entre los principales actores — soja</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1em; }
+    #mynetwork { width: 100%; height: 800px; border: 1px solid lightgray; }
+    .info { color: #666; font-size: 0.9em; margin-bottom: 0.5em; }
+    .leyenda { font-size: 0.95em; margin-bottom: 1em; }
+    div.vis-tooltip { white-space: pre-line; }
+  </style>
+  <script type="text/javascript"
+    src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Relaciones entre los principales actores — soja</h1>
+  <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6e7c68;margin:0 0 10px 0;max-width:760px">Cada nodo es un actor del d&iacute;a; las l&iacute;neas conectan a quienes aparecen juntos en las noticias. El color y grosor indican qu&eacute; tan relacionados est&aacute;n y si hay tensi&oacute;n entre ellos.</p>
+  <p class="info">20 actores · 47 relaciones. El grosor de la línea indica cuántas veces se repite la relación.</p>
+  <p class="leyenda"><span style="color:#e74c3c">&#9632;</span> Uno actúa sobre el otro (47 dibujadas / 2134 detectadas)</p>
+  <div id="mynetwork"></div>
+  <script type="text/javascript">
+    var nodes = new vis.DataSet([
+  {
+    "id": 0,
+    "label": "ARGENTINA CAPITAL WEEK",
+    "value": 119,
+    "title": "ARGENTINA CAPITAL WEEK\nGrado: 119"
+  },
+  {
+    "id": 1,
+    "label": "BRASIL",
+    "value": 68,
+    "title": "BRASIL\nGrado: 68"
+  },
+  {
+    "id": 2,
+    "label": "MAIZ",
+    "value": 60,
+    "title": "MAIZ\nGrado: 60"
+  },
+  {
+    "id": 3,
+    "label": "ESTADOS UNIDOS",
+    "value": 45,
+    "title": "ESTADOS UNIDOS\nGrado: 45"
+  },
+  {
+    "id": 4,
+    "label": "USDA",
+    "value": 38,
+    "title": "USDA\nGrado: 38"
+  },
+  {
+    "id": 5,
+    "label": "CHICAGO",
+    "value": 29,
+    "title": "CHICAGO\nGrado: 29"
+  },
+  {
+    "id": 6,
+    "label": "UNION EUROPEA",
+    "value": 28,
+    "title": "UNION EUROPEA\nGrado: 28"
+  },
+  {
+    "id": 7,
+    "label": "NINO",
+    "value": 26,
+    "title": "NINO\nGrado: 26"
+  },
+  {
+    "id": 8,
+    "label": "SANTA FE",
+    "value": 25,
+    "title": "SANTA FE\nGrado: 25"
+  },
+  {
+    "id": 9,
+    "label": "CENTRO EXPERIMENTAL",
+    "value": 21,
+    "title": "CENTRO EXPERIMENTAL\nGrado: 21"
+  },
+  {
+    "id": 10,
+    "label": "GRANOS",
+    "value": 19,
+    "title": "GRANOS\nGrado: 19"
+  },
+  {
+    "id": 11,
+    "label": "CONFEDERACIONES RURALES ARGENTINAS",
+    "value": 19,
+    "title": "CONFEDERACIONES RURALES ARGENTINAS\nGrado: 19"
+  },
+  {
+    "id": 12,
+    "label": "DON MARIO SEMILLAS",
+    "value": 19,
+    "title": "DON MARIO SEMILLAS\nGrado: 19"
+  },
+  {
+    "id": 13,
+    "label": "BOLSA DE COMERCIO",
+    "value": 18,
+    "title": "BOLSA DE COMERCIO\nGrado: 18"
+  },
+  {
+    "id": 14,
+    "label": "CHINA",
+    "value": 18,
+    "title": "CHINA\nGrado: 18"
+  },
+  {
+    "id": 15,
+    "label": "AGRO",
+    "value": 18,
+    "title": "AGRO\nGrado: 18"
+  },
+  {
+    "id": 16,
+    "label": "LEY",
+    "value": 17,
+    "title": "LEY\nGrado: 17"
+  },
+  {
+    "id": 17,
+    "label": "USD",
+    "value": 17,
+    "title": "USD\nGrado: 17"
+  },
+  {
+    "id": 18,
+    "label": "GIRASOL",
+    "value": 17,
+    "title": "GIRASOL\nGrado: 17"
+  },
+  {
+    "id": 19,
+    "label": "CORDOBA",
+    "value": 16,
+    "title": "CORDOBA\nGrado: 16"
+  }
+]);
+    var edges = new vis.DataSet([
+  {
+    "from": 0,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → crecer → BRASIL"
+  },
+  {
+    "from": 0,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → mostrar → BRASIL"
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → ganar → MAIZ"
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → explicar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 0,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → mostrar → UNION EUROPEA"
+  },
+  {
+    "from": 0,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → posicionar → UNION EUROPEA"
+  },
+  {
+    "from": 1,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → lograr → ARGENTINA"
+  },
+  {
+    "from": 1,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → aumentar → MAIZ"
+  },
+  {
+    "from": 1,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → cubrir → USDA"
+  },
+  {
+    "from": 1,
+    "to": 6,
+    "value": 2.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → experimentar → UNION EUROPEA"
+  },
+  {
+    "from": 1,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → integrar → UNION EUROPEA"
+  },
+  {
+    "from": 1,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → registrar → UNION EUROPEA"
+  },
+  {
+    "from": 1,
+    "to": 14,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BRASIL → llegar → CHINA"
+  },
+  {
+    "from": 2,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → avanzar → ARGENTINA"
+  },
+  {
+    "from": 2,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → alcanzar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 2,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → avanzar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 2,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → alcanzar → USDA"
+  },
+  {
+    "from": 2,
+    "to": 5,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → subir → CHICAGO"
+  },
+  {
+    "from": 2,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → registrar → CENTRO"
+  },
+  {
+    "from": 3,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → replicar → ARGENTINA"
+  },
+  {
+    "from": 3,
+    "to": 1,
+    "value": 2.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → perder → BRASIL"
+  },
+  {
+    "from": 3,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → encontrar → BRASIL"
+  },
+  {
+    "from": 3,
+    "to": 2,
+    "value": 2.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → encaminar → MAIZ"
+  },
+  {
+    "from": 3,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → generar → MAIZ"
+  },
+  {
+    "from": 3,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → integrar → UNION EUROPEA"
+  },
+  {
+    "from": 3,
+    "to": 14,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ESTADOS UNIDOS → evaluar → CHINA"
+  },
+  {
+    "from": 4,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "USDA → dar → MAIZ"
+  },
+  {
+    "from": 4,
+    "to": 3,
+    "value": 2.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "USDA → generar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 4,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "USDA → elevar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 4,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "USDA → recortar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 4,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "USDA → estimar → ESTADOS UNIDOS"
+  },
+  {
+    "from": 4,
+    "to": 14,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "USDA → informar → CHINA"
+  },
+  {
+    "from": 6,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "UNION EUROPEA → calificar → ARGENTINA"
+  },
+  {
+    "from": 6,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "UNION EUROPEA → aumentar → ARGENTINA"
+  },
+  {
+    "from": 6,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "UNION EUROPEA → incluir → BRASIL"
+  },
+  {
+    "from": 7,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "NINO → impactar → BRASIL"
+  },
+  {
+    "from": 7,
+    "to": 5,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "NINO → mantener → CHICAGO"
+  },
+  {
+    "from": 10,
+    "to": 5,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "GRANOS → cerrar → CHICAGO"
+  },
+  {
+    "from": 12,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "DON MARIO SEMILLAS → ampliar → BRASIL"
+  },
+  {
+    "from": 13,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BOLSA DE COMERCIO → estimar → ARGENTINA"
+  },
+  {
+    "from": 14,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CHINA → lograr → ARGENTINA"
+  },
+  {
+    "from": 15,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "AGRO → señalar → MAIZ"
+  },
+  {
+    "from": 15,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "AGRO → alcanzar → BOLSA DE COMERCIO"
+  },
+  {
+    "from": 15,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "AGRO → superar → BOLSA DE COMERCIO"
+  },
+  {
+    "from": 18,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "GIRASOL → iniciar → SANTA FE"
+  },
+  {
+    "from": 18,
+    "to": 17,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "GIRASOL → alcanzar → USD"
+  },
+  {
+    "from": 18,
+    "to": 17,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "GIRASOL → duplicar → USD"
+  }
+]);
+    var container = document.getElementById('mynetwork');
+    var data = { nodes: nodes, edges: edges };
+    var options = {
+      nodes: {
+        shape: 'dot',
+        scaling: { min: 8, max: 45 },
+        font: { size: 13, face: 'arial' }
+      },
+      edges: {
+        smooth: { type: 'continuous' },
+        scaling: { min: 1, max: 6 }
+      },
+      physics: {
+        stabilization: { iterations: 200 },
+        barnesHut: {
+          gravitationalConstant: -18000,
+          springLength: 130,
+          springConstant: 0.04
+        }
+      },
+      interaction: {
+        tooltipDelay: 100,
+        hover: true
+      }
+    };
+    var network = new vis.Network(container, data, options);
+  </script>
+</body>
+</html>

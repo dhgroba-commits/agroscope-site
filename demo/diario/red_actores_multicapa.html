@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Red Multi-Capa — 2026-09-22</title>
+  <title>Red Multi-Capa — 2026-12-21</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 1em; }
     #mynetwork { width: 100%; height: 800px; border: 1px solid lightgray; }
@@ -14,310 +14,230 @@
     src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
 </head>
 <body>
-  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Red Multi-Capa — 2026-09-22</h1>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Red Multi-Capa — 2026-12-21</h1>
   <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6e7c68;margin:0 0 10px 0;max-width:760px">Cada nodo es un actor del d&iacute;a; las l&iacute;neas conectan a quienes aparecen juntos en las noticias. El color y grosor indican qu&eacute; tan relacionados est&aacute;n y si hay tensi&oacute;n entre ellos.</p>
-  <p class="info">47 actores &middot; 213 relaciones &middot;
+  <p class="info">42 actores &middot; 81 relaciones &middot;
     Requiere conexion a internet (vis.js CDN)</p>
-  <p class="leyenda"><span style="color:#3498db">&#9632;</span> Co-ocurrencia SVO (12 dibujadas / 41 detectadas) &nbsp;&middot;&nbsp; <span style="color:#e74c3c">&#9632;</span> Causal SFL (28 dibujadas / 173 detectadas) &nbsp;&middot;&nbsp; <span style="color:#7f8c8d">&#9632;</span> Co-mención en notas (112 dibujadas / 135 detectadas) &nbsp;&middot;&nbsp; <span style="color:#4a8c3a">&#9632;</span> Afiliación a sector (40 dibujadas / 40 detectadas) &nbsp;&middot;&nbsp; <span style="color:#9b59b6">&#9632;</span> Citas: quién habla de qué (21 dibujadas / 21 detectadas)</p>
+  <p class="leyenda"><span style="color:#3498db">&#9632;</span> Co-ocurrencia SVO (7 dibujadas / 30 detectadas) &nbsp;&middot;&nbsp; <span style="color:#e74c3c">&#9632;</span> Causal SFL (16 dibujadas / 132 detectadas) &nbsp;&middot;&nbsp; <span style="color:#7f8c8d">&#9632;</span> Co-mención en notas (21 dibujadas / 36 detectadas) &nbsp;&middot;&nbsp; <span style="color:#4a8c3a">&#9632;</span> Afiliación a sector (28 dibujadas / 28 detectadas) &nbsp;&middot;&nbsp; <span style="color:#9b59b6">&#9632;</span> Citas: quién habla de qué (9 dibujadas / 9 detectadas)</p>
   <div id="mynetwork"></div>
   <script type="text/javascript">
     var nodes = new vis.DataSet([
   {
     "id": 0,
-    "label": "ARGENTINA",
-    "value": 67,
-    "title": "ARGENTINA\nGrado: 67\nSector: politica-regulaciones\nPageRank: 0.0179\nPresion: alta",
-    "color": "#8c3a3a"
+    "label": "BRASIL",
+    "value": 20,
+    "title": "BRASIL\nGrado: 20\nTipo: PAIS\nSector: agricultura\nPageRank: 0.0036\nScore ranking: 0.640\nPresion: baja",
+    "color": "#4a8c3a"
   },
   {
     "id": 1,
-    "label": "BRASIL",
-    "value": 31,
-    "title": "BRASIL\nGrado: 31\nTipo: PAIS\nSector: politica-regulaciones\nPageRank: 0.0103\nScore ranking: 0.592\nPresion: alta",
-    "color": "#8c3a3a"
-  },
-  {
-    "id": 2,
-    "label": "BOLSA DE CEREALES DE BUENOS AIRES",
-    "value": 27,
-    "title": "BOLSA DE CEREALES DE BUENOS AIRES\nGrado: 27\nTipo: INSTITUCION\nSector: politica-regulaciones\nPageRank: 0.0081\nScore ranking: 0.489\nPresion: media",
-    "color": "#8c3a3a"
-  },
-  {
-    "id": 3,
-    "label": "RICARDO MARRA",
-    "value": 19,
-    "title": "RICARDO MARRA\nGrado: 19\nTipo: PERSONA\nSector: politica-regulaciones\nPageRank: 0.0012\nScore ranking: 0.392\nPresion: media",
-    "color": "#8c3a3a"
-  },
-  {
-    "id": 4,
-    "label": "IRAETA",
-    "value": 15,
-    "title": "IRAETA\nGrado: 15\nTipo: LOCALIZACION\nSector: agricultura\nPageRank: 0.0054\nScore ranking: 0.409\nPresion: alta",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 5,
-    "label": "GUSTAVO IDIGORAS",
-    "value": 13,
-    "title": "GUSTAVO IDIGORAS\nGrado: 13\nTipo: PERSONA\nSector: politica-regulaciones\nPageRank: 0.0023\nScore ranking: 0.320\nPresion: alta",
-    "color": "#8c3a3a"
-  },
-  {
-    "id": 6,
-    "label": "AGRICULTURA",
-    "value": 11,
-    "title": "AGRICULTURA\nGrado: 11\nTipo: LOCALIZACION\nSector: agricultura\nPageRank: 0.0027\nScore ranking: 0.197",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 7,
-    "label": "COSTA",
-    "value": 11,
-    "title": "COSTA\nGrado: 11\nTipo: OTRO\nSector: agricultura\nPageRank: 0.0037\nScore ranking: 0.296\nPresion: media",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 8,
-    "label": "GOBIERNO",
+    "label": "GOBIERNO BRITANICO",
     "value": 10,
-    "title": "GOBIERNO\nGrado: 10\nSector: politica-regulaciones\nPageRank: 0.0050",
-    "color": "#8c3a3a"
-  },
-  {
-    "id": 9,
-    "label": "INTA",
-    "value": 10,
-    "title": "INTA\nGrado: 10\nTipo: INSTITUCION\nSector: ganaderia-carne\nPageRank: 0.0027\nScore ranking: 0.318\nPresion: baja",
-    "color": "#8c4a3a"
-  },
-  {
-    "id": 10,
-    "label": "SERGIO IRAETA",
-    "value": 10,
-    "title": "SERGIO IRAETA\nGrado: 10\nTipo: PERSONA\nSector: agricultura\nPageRank: 0.0014\nScore ranking: 0.221\nPresion: media",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 11,
-    "label": "RAMIRO COSTA",
-    "value": 10,
-    "title": "RAMIRO COSTA\nGrado: 10\nTipo: PERSONA\nSector: agricultura\nPageRank: 0.0007\nScore ranking: 0.177\nPresion: baja",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 12,
-    "label": "VICTORIA ROSSNER",
-    "value": 8,
-    "title": "VICTORIA ROSSNER\nGrado: 8\nTipo: PERSONA\nSector: ganaderia-carne\nPageRank: 0.0013\nScore ranking: 0.130\nPresion: media",
-    "color": "#8c4a3a"
-  },
-  {
-    "id": 13,
-    "label": "AMADEO DERITO",
-    "value": 8,
-    "title": "AMADEO DERITO\nGrado: 8\nSector: exportacion-comercio\nPageRank: 0.0009\nPresion: media",
+    "title": "GOBIERNO BRITANICO\nGrado: 10\nSector: exportacion-comercio\nPageRank: 0.0009\nPresion: baja",
     "color": "#5a8c3a"
   },
   {
-    "id": 14,
-    "label": "EXPORTACIONES",
+    "id": 2,
+    "label": "INTA",
+    "value": 9,
+    "title": "INTA\nGrado: 9\nTipo: INSTITUCION\nSector: clima-rindes\nPageRank: 0.0019\nScore ranking: 0.548\nPresion: alta",
+    "color": "#3a8c8c"
+  },
+  {
+    "id": 3,
+    "label": "BELGRANO CARGAS",
     "value": 8,
-    "title": "EXPORTACIONES\nGrado: 8\nSector: agricultura\nPageRank: 0.0013\nPresion: media",
-    "color": "#4a8c3a"
+    "title": "BELGRANO CARGAS\nGrado: 8\nTipo: INSTITUCION\nSector: empresas\nPageRank: 0.0019\nScore ranking: 0.242\nPresion: baja",
+    "color": "#5a3a8c"
+  },
+  {
+    "id": 4,
+    "label": "NINO",
+    "value": 7,
+    "title": "NINO\nGrado: 7\nSector: clima-rindes\nPageRank: 0.0025\nPresion: baja",
+    "color": "#3a8c8c"
+  },
+  {
+    "id": 5,
+    "label": "ARGENTINA",
+    "value": 7,
+    "title": "ARGENTINA\nGrado: 7\nSector: economia\nPageRank: 0.0040\nPresion: media",
+    "color": "#3a5a8c"
+  },
+  {
+    "id": 6,
+    "label": "SENASA",
+    "value": 6,
+    "title": "SENASA\nGrado: 6\nTipo: INSTITUCION\nSector: politica-regulaciones\nPageRank: 0.0030\nScore ranking: 0.386\nPresion: baja",
+    "color": "#8c3a3a"
+  },
+  {
+    "id": 7,
+    "label": "CAPUTO",
+    "value": 5,
+    "title": "CAPUTO\nGrado: 5\nTipo: PERSONA\nSector: politica-regulaciones\nPageRank: 0.0034\nScore ranking: 0.467\nPresion: media",
+    "color": "#8c3a3a"
+  },
+  {
+    "id": 8,
+    "label": "GRANOS",
+    "value": 5,
+    "title": "GRANOS\nGrado: 5\nSector: regionales\nPageRank: 0.0011\nPresion: baja",
+    "color": "#3a8c5a"
+  },
+  {
+    "id": 9,
+    "label": "ESTADOS UNIDOS",
+    "value": 5,
+    "title": "ESTADOS UNIDOS\nGrado: 5\nSector: economia\nPageRank: 0.0009\nPresion: baja",
+    "color": "#3a5a8c"
+  },
+  {
+    "id": 10,
+    "label": "DECRETO",
+    "value": 4,
+    "title": "DECRETO\nGrado: 4\nPageRank: 0.0021\nPresion: media"
+  },
+  {
+    "id": 11,
+    "label": "UNION EUROPEA",
+    "value": 4,
+    "title": "UNION EUROPEA\nGrado: 4\nSector: costos-insumos\nPageRank: 0.0012\nPresion: media",
+    "color": "#7a3a8c"
+  },
+  {
+    "id": 12,
+    "label": "CHINA",
+    "value": 4,
+    "title": "CHINA\nGrado: 4\nTipo: PAIS\nSector: economia\nPageRank: 0.0010\nScore ranking: 0.317\nPresion: baja",
+    "color": "#3a5a8c"
+  },
+  {
+    "id": 13,
+    "label": "TRIBUNAL GENERAL DE LA UNION EUROPEA",
+    "value": 4,
+    "title": "TRIBUNAL GENERAL DE LA UNION EUROPEA\nGrado: 4\nSector: costos-insumos\nPageRank: 0.0005\nPresion: media",
+    "color": "#7a3a8c"
+  },
+  {
+    "id": 14,
+    "label": "MAYABEL",
+    "value": 4,
+    "title": "MAYABEL\nGrado: 4\nSector: politica-regulaciones\nPageRank: 0.0007",
+    "color": "#8c3a3a"
   },
   {
     "id": 15,
-    "label": "LATINOAMERICA",
-    "value": 8,
-    "title": "LATINOAMERICA\nGrado: 8\nSector: agricultura\nPageRank: 0.0012\nPresion: media",
-    "color": "#4a8c3a"
+    "label": "CORDOBA",
+    "value": 3,
+    "title": "CORDOBA\nGrado: 3\nPageRank: 0.0012\nPresion: media"
   },
   {
     "id": 16,
-    "label": "ESTADO",
-    "value": 7,
-    "title": "ESTADO\nGrado: 7\nTipo: LOCALIZACION\nSector: agricultura\nPageRank: 0.0007\nScore ranking: 0.152",
+    "label": "SANTIAGO SCIOLI",
+    "value": 3,
+    "title": "SANTIAGO SCIOLI\nGrado: 3\nTipo: PERSONA\nSector: agricultura\nPageRank: 0.0014\nScore ranking: 0.679\nPresion: alta",
     "color": "#4a8c3a"
   },
   {
     "id": 17,
-    "label": "NELSO BACCI",
-    "value": 7,
-    "title": "NELSO BACCI\nGrado: 7\nTipo: PERSONA\nSector: ganaderia-carne\nPageRank: 0.0016\nScore ranking: 0.203\nPresion: alta",
-    "color": "#8c4a3a"
+    "label": "AAPRESID",
+    "value": 3,
+    "title": "AAPRESID\nGrado: 3\nSector: clima-rindes\nPageRank: 0.0011\nPresion: media",
+    "color": "#3a8c8c"
   },
   {
     "id": 18,
-    "label": "AAPRESID",
-    "value": 7,
-    "title": "AAPRESID\nGrado: 7\nSector: agricultura\nPageRank: 0.0013",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 19,
-    "label": "HELEN ESTIMA LAZZARI",
-    "value": 7,
-    "title": "HELEN ESTIMA LAZZARI\nGrado: 7\nSector: agricultura\nPageRank: 0.0001",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 20,
-    "label": "JUMA MARTINS",
-    "value": 7,
-    "title": "JUMA MARTINS\nGrado: 7\nSector: agricultura\nPageRank: 0.0009",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 21,
-    "label": "JUSTIN ADAMS",
-    "value": 7,
-    "title": "JUSTIN ADAMS\nGrado: 7\nSector: agricultura\nPageRank: 0.0009\nPresion: baja",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 22,
-    "label": "MARK STEVENSON",
-    "value": 7,
-    "title": "MARK STEVENSON\nGrado: 7\nSector: agricultura\nPageRank: 0.0005\nPresion: media",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 23,
-    "label": "ASOCIACION",
-    "value": 6,
-    "title": "ASOCIACION\nGrado: 6\nSector: ganaderia-carne\nPageRank: 0.0013\nPresion: media",
+    "label": "CUANTO",
+    "value": 3,
+    "title": "CUANTO\nGrado: 3\nSector: ganaderia-carne\nPageRank: 0.0007\nPresion: media",
     "color": "#8c4a3a"
   },
   {
+    "id": 19,
+    "label": "LEY",
+    "value": 3,
+    "title": "LEY\nGrado: 3\nPageRank: 0.0015\nPresion: alta"
+  },
+  {
+    "id": 20,
+    "label": "GRUPO",
+    "value": 3,
+    "title": "GRUPO\nGrado: 3\nSector: empresas\nPageRank: 0.0012",
+    "color": "#5a3a8c"
+  },
+  {
+    "id": 21,
+    "label": "AACREA",
+    "value": 2,
+    "title": "AACREA\nGrado: 2\nTipo: INSTITUCION\nSector: ganaderia-carne\nPageRank: 0.0011\nScore ranking: 0.192\nPresion: baja",
+    "color": "#8c4a3a"
+  },
+  {
+    "id": 22,
+    "label": "MINISTERIO DE SALUD",
+    "value": 2,
+    "title": "MINISTERIO DE SALUD\nGrado: 2\nSector: sanidad-plagas\nPageRank: 0.0006\nPresion: baja",
+    "color": "#8c3a5a"
+  },
+  {
+    "id": 23,
+    "label": "NEHUEN LOPEZ",
+    "value": 2,
+    "title": "NEHUEN LOPEZ\nGrado: 2\nSector: agricultura\nPageRank: 0.0009\nPresion: baja",
+    "color": "#4a8c3a"
+  },
+  {
     "id": 24,
-    "label": "CONGRESO",
-    "value": 6,
-    "title": "CONGRESO\nGrado: 6\nSector: politica-regulaciones\nPageRank: 0.0006\nPresion: media",
-    "color": "#8c3a3a"
+    "label": "REINO UNIDO",
+    "value": 2,
+    "title": "REINO UNIDO\nGrado: 2\nSector: exportacion-comercio\nPageRank: 0.0015\nPresion: baja",
+    "color": "#5a8c3a"
   },
   {
     "id": 25,
-    "label": "OLIVEIRA SOARES",
-    "value": 6,
-    "title": "OLIVEIRA SOARES\nGrado: 6\nTipo: PERSONA\nSector: politica-regulaciones\nPageRank: 0.0011\nScore ranking: 0.135\nPresion: alta",
-    "color": "#8c3a3a"
+    "label": "FRANCO CALLEGARI",
+    "value": 2,
+    "title": "FRANCO CALLEGARI\nGrado: 2\nTipo: PERSONA\nSector: maquinarias-vehiculos\nPageRank: 0.0007\nScore ranking: 0.192\nPresion: media",
+    "color": "#5a5a5a"
   },
   {
     "id": 26,
-    "label": "MAXIMILIANO MORENO",
-    "value": 6,
-    "title": "MAXIMILIANO MORENO\nGrado: 6\nSector: agricultura\nPageRank: 0.0008\nPresion: baja",
+    "label": "CHICAGO",
+    "value": 2,
+    "title": "CHICAGO\nGrado: 2\nTipo: LOCALIZACION\nSector: agricultura\nPageRank: 0.0011\nScore ranking: 0.461\nPresion: alta",
     "color": "#4a8c3a"
   },
   {
     "id": 27,
-    "label": "ESTADOS UNIDOS",
-    "value": 6,
-    "title": "ESTADOS UNIDOS\nGrado: 6\nTipo: PAIS\nSector: agricultura\nPageRank: 0.0016\nScore ranking: 0.202\nPresion: media",
-    "color": "#4a8c3a"
+    "label": "BOLSA DE COMERCIO DE ROSARIO",
+    "value": 2,
+    "title": "BOLSA DE COMERCIO DE ROSARIO\nGrado: 2\nTipo: INSTITUCION\nSector: empresas\nPageRank: 0.0007\nScore ranking: 0.178\nPresion: baja",
+    "color": "#5a3a8c"
   },
   {
     "id": 28,
-    "label": "PESCA DE LA NACION",
-    "value": 6,
-    "title": "PESCA DE LA NACION\nGrado: 6\nSector: agricultura\nPageRank: 0.0001",
-    "color": "#4a8c3a"
+    "label": "ESTADO",
+    "value": 2,
+    "title": "ESTADO\nGrado: 2\nTipo: LOCALIZACION\nSector: politica-regulaciones\nPageRank: 0.0010\nScore ranking: 0.189",
+    "color": "#8c3a3a"
   },
   {
     "id": 29,
-    "label": "ANGUS",
-    "value": 5,
-    "title": "ANGUS\nGrado: 5\nTipo: PERSONA\nSector: ganaderia-carne\nPageRank: 0.0019\nScore ranking: 0.161\nPresion: baja",
-    "color": "#8c4a3a"
+    "label": "ENRIQUE ALBERIONE",
+    "value": 2,
+    "title": "ENRIQUE ALBERIONE\nGrado: 2\nTipo: PERSONA\nSector: clima-rindes\nPageRank: 0.0001\nScore ranking: 0.211",
+    "color": "#3a8c8c"
   },
   {
     "id": 30,
-    "label": "MARCELO PAMIES",
-    "value": 5,
-    "title": "MARCELO PAMIES\nGrado: 5\nSector: ganaderia-carne\nPageRank: 0.0022",
-    "color": "#8c4a3a"
+    "label": "UIA",
+    "value": 1,
+    "title": "UIA\nGrado: 1\nTipo: INSTITUCION\nSector: empresas\nPageRank: 0.0019\nScore ranking: 0.286\nPresion: baja",
+    "color": "#5a3a8c"
   },
   {
     "id": 31,
-    "label": "UNION EUROPEA",
-    "value": 5,
-    "title": "UNION EUROPEA\nGrado: 5\nTipo: INSTITUCION\nSector: lactea\nPageRank: 0.0029\nScore ranking: 0.129\nPresion: baja",
-    "color": "#6e7c68"
-  },
-  {
-    "id": 32,
-    "label": "RUSIA",
-    "value": 4,
-    "title": "RUSIA\nGrado: 4\nSector: exportacion-comercio\nPageRank: 0.0010\nPresion: baja",
-    "color": "#5a8c3a"
-  },
-  {
-    "id": 33,
-    "label": "COLOMBO",
-    "value": 4,
-    "title": "COLOMBO\nGrado: 4\nTipo: INSTITUCION\nSector: ganaderia-carne\nPageRank: 0.0010\nScore ranking: 0.134\nPresion: baja",
-    "color": "#8c4a3a"
-  },
-  {
-    "id": 34,
-    "label": "PROVINCIA DE BUENOS AIRES",
-    "value": 4,
-    "title": "PROVINCIA DE BUENOS AIRES\nGrado: 4\nSector: ganaderia-carne\nPageRank: 0.0017",
-    "color": "#8c4a3a"
-  },
-  {
-    "id": 35,
-    "label": "CHINA",
-    "value": 4,
-    "title": "CHINA\nGrado: 4\nTipo: PAIS\nSector: lactea\nPageRank: 0.0032\nScore ranking: 0.273\nPresion: baja",
-    "color": "#6e7c68"
-  },
-  {
-    "id": 36,
-    "label": "EUDR",
-    "value": 4,
-    "title": "EUDR\nGrado: 4\nTipo: LOCALIZACION\nSector: ganaderia-carne\nPageRank: 0.0023\nScore ranking: 0.241\nPresion: media",
-    "color": "#8c4a3a"
-  },
-  {
-    "id": 37,
-    "label": "SENASA",
-    "value": 4,
-    "title": "SENASA\nGrado: 4\nTipo: INSTITUCION\nSector: ganaderia-carne\nPageRank: 0.0009\nScore ranking: 0.196\nPresion: media",
-    "color": "#8c4a3a"
-  },
-  {
-    "id": 38,
-    "label": "MARRA",
-    "value": 3,
-    "title": "MARRA\nGrado: 3\nTipo: nan\nPageRank: 0.0075\nScore ranking: 0.287"
-  },
-  {
-    "id": 39,
-    "label": "URUGUAY",
-    "value": 3,
-    "title": "URUGUAY\nGrado: 3\nTipo: LOCALIZACION\nSector: agricultura\nPageRank: 0.0013\nScore ranking: 0.134\nPresion: media",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 40,
-    "label": "MERCOSUR",
-    "value": 2,
-    "title": "MERCOSUR\nGrado: 2\nTipo: INSTITUCION\nSector: agricultura\nPageRank: 0.0022\nScore ranking: 0.224\nPresion: baja",
-    "color": "#4a8c3a"
-  },
-  {
-    "id": 41,
-    "label": "POLITICA-REGULACIONES",
-    "value": 28,
-    "title": "Sector/tema: politica-regulaciones",
-    "color": "#8c3a3a",
-    "shape": "box"
-  },
-  {
-    "id": 42,
     "label": "AGRICULTURA",
     "value": 28,
     "title": "Sector/tema: agricultura",
@@ -325,15 +245,7 @@
     "shape": "box"
   },
   {
-    "id": 43,
-    "label": "GANADERIA-CARNE",
-    "value": 28,
-    "title": "Sector/tema: ganaderia-carne",
-    "color": "#8c4a3a",
-    "shape": "box"
-  },
-  {
-    "id": 44,
+    "id": 32,
     "label": "EXPORTACION-COMERCIO",
     "value": 28,
     "title": "Sector/tema: exportacion-comercio",
@@ -341,697 +253,499 @@
     "shape": "box"
   },
   {
-    "id": 45,
-    "label": "LACTEA",
+    "id": 33,
+    "label": "CLIMA-RINDES",
     "value": 28,
-    "title": "Sector/tema: lactea",
-    "color": "#6e7c68",
+    "title": "Sector/tema: clima-rindes",
+    "color": "#3a8c8c",
     "shape": "box"
   },
   {
-    "id": 46,
+    "id": 34,
+    "label": "EMPRESAS",
+    "value": 28,
+    "title": "Sector/tema: empresas",
+    "color": "#5a3a8c",
+    "shape": "box"
+  },
+  {
+    "id": 35,
+    "label": "ECONOMIA",
+    "value": 28,
+    "title": "Sector/tema: economia",
+    "color": "#3a5a8c",
+    "shape": "box"
+  },
+  {
+    "id": 36,
+    "label": "POLITICA-REGULACIONES",
+    "value": 28,
+    "title": "Sector/tema: politica-regulaciones",
+    "color": "#8c3a3a",
+    "shape": "box"
+  },
+  {
+    "id": 37,
+    "label": "REGIONALES",
+    "value": 28,
+    "title": "Sector/tema: regionales",
+    "color": "#3a8c5a",
+    "shape": "box"
+  },
+  {
+    "id": 38,
     "label": "COSTOS-INSUMOS",
     "value": 28,
     "title": "Sector/tema: costos-insumos",
     "color": "#7a3a8c",
+    "shape": "box"
+  },
+  {
+    "id": 39,
+    "label": "GANADERIA-CARNE",
+    "value": 28,
+    "title": "Sector/tema: ganaderia-carne",
+    "color": "#8c4a3a",
+    "shape": "box"
+  },
+  {
+    "id": 40,
+    "label": "SANIDAD-PLAGAS",
+    "value": 28,
+    "title": "Sector/tema: sanidad-plagas",
+    "color": "#8c3a5a",
+    "shape": "box"
+  },
+  {
+    "id": 41,
+    "label": "MAQUINARIAS-VEHICULOS",
+    "value": 28,
+    "title": "Sector/tema: maquinarias-vehiculos",
+    "color": "#5a5a5a",
     "shape": "box"
   }
 ]);
     var edges = new vis.DataSet([
   {
     "from": 0,
-    "to": 41,
+    "to": 31,
     "value": 1.5,
     "color": {
-      "color": "#8c3a3a",
+      "color": "#4a8c3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "ARGENTINA - sector politica-regulaciones"
+    "title": "BRASIL - sector agricultura"
   },
   {
     "from": 1,
-    "to": 41,
+    "to": 32,
     "value": 1.5,
     "color": {
-      "color": "#8c3a3a",
+      "color": "#5a8c3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "BRASIL - sector politica-regulaciones"
+    "title": "GOBIERNO BRITANICO - sector exportacion-comercio"
   },
   {
     "from": 2,
-    "to": 41,
+    "to": 33,
     "value": 1.5,
     "color": {
-      "color": "#8c3a3a",
+      "color": "#3a8c8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "BOLSA DE CEREALES DE BUENOS AIRES - sector politica-regulaciones"
+    "title": "INTA - sector clima-rindes"
   },
   {
     "from": 3,
-    "to": 41,
+    "to": 34,
     "value": 1.5,
     "color": {
-      "color": "#8c3a3a",
+      "color": "#5a3a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "RICARDO MARRA - sector politica-regulaciones"
+    "title": "BELGRANO CARGAS - sector empresas"
   },
   {
     "from": 4,
-    "to": 42,
+    "to": 33,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#3a8c8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "IRAETA - sector agricultura"
+    "title": "NINO - sector clima-rindes"
   },
   {
     "from": 5,
-    "to": 41,
+    "to": 35,
     "value": 1.5,
     "color": {
-      "color": "#8c3a3a",
+      "color": "#3a5a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "GUSTAVO IDIGORAS - sector politica-regulaciones"
+    "title": "ARGENTINA - sector economia"
   },
   {
     "from": 6,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "AGRICULTURA - sector agricultura"
-  },
-  {
-    "from": 7,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "COSTA - sector agricultura"
-  },
-  {
-    "from": 8,
-    "to": 41,
+    "to": 36,
     "value": 1.5,
     "color": {
       "color": "#8c3a3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "GOBIERNO - sector politica-regulaciones"
+    "title": "SENASA - sector politica-regulaciones"
+  },
+  {
+    "from": 7,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "CAPUTO - sector politica-regulaciones"
+  },
+  {
+    "from": 8,
+    "to": 37,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c5a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "GRANOS - sector regionales"
   },
   {
     "from": 9,
-    "to": 43,
+    "to": 35,
     "value": 1.5,
     "color": {
-      "color": "#8c4a3a",
+      "color": "#3a5a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "INTA - sector ganaderia-carne"
-  },
-  {
-    "from": 10,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "SERGIO IRAETA - sector agricultura"
+    "title": "ESTADOS UNIDOS - sector economia"
   },
   {
     "from": 11,
-    "to": 42,
+    "to": 38,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#7a3a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "RAMIRO COSTA - sector agricultura"
+    "title": "UNION EUROPEA - sector costos-insumos"
   },
   {
     "from": 12,
-    "to": 43,
+    "to": 35,
     "value": 1.5,
     "color": {
-      "color": "#8c4a3a",
+      "color": "#3a5a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "VICTORIA ROSSNER - sector ganaderia-carne"
+    "title": "CHINA - sector economia"
   },
   {
     "from": 13,
-    "to": 44,
+    "to": 38,
     "value": 1.5,
     "color": {
-      "color": "#5a8c3a",
+      "color": "#7a3a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "AMADEO DERITO - sector exportacion-comercio"
+    "title": "TRIBUNAL GENERAL DE LA UNION EUROPEA - sector costos-insumos"
   },
   {
     "from": 14,
-    "to": 42,
+    "to": 36,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#8c3a3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "EXPORTACIONES - sector agricultura"
-  },
-  {
-    "from": 15,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "LATINOAMERICA - sector agricultura"
+    "title": "MAYABEL - sector politica-regulaciones"
   },
   {
     "from": 16,
-    "to": 42,
+    "to": 31,
     "value": 1.5,
     "color": {
       "color": "#4a8c3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "ESTADO - sector agricultura"
+    "title": "SANTIAGO SCIOLI - sector agricultura"
   },
   {
     "from": 17,
-    "to": 43,
+    "to": 33,
     "value": 1.5,
     "color": {
-      "color": "#8c4a3a",
+      "color": "#3a8c8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "NELSO BACCI - sector ganaderia-carne"
+    "title": "AAPRESID - sector clima-rindes"
   },
   {
     "from": 18,
-    "to": 42,
+    "to": 39,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#8c4a3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "AAPRESID - sector agricultura"
-  },
-  {
-    "from": 19,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "HELEN ESTIMA LAZZARI - sector agricultura"
+    "title": "CUANTO - sector ganaderia-carne"
   },
   {
     "from": 20,
-    "to": 42,
+    "to": 34,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#5a3a8c",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "JUMA MARTINS - sector agricultura"
+    "title": "GRUPO - sector empresas"
   },
   {
     "from": 21,
-    "to": 42,
+    "to": 39,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#8c4a3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "JUSTIN ADAMS - sector agricultura"
+    "title": "AACREA - sector ganaderia-carne"
   },
   {
     "from": 22,
-    "to": 42,
+    "to": 40,
     "value": 1.5,
     "color": {
-      "color": "#4a8c3a",
+      "color": "#8c3a5a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "MARK STEVENSON - sector agricultura"
+    "title": "MINISTERIO DE SALUD - sector sanidad-plagas"
   },
   {
     "from": 23,
-    "to": 43,
+    "to": 31,
     "value": 1.5,
     "color": {
-      "color": "#8c4a3a",
+      "color": "#4a8c3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "ASOCIACION - sector ganaderia-carne"
+    "title": "NEHUEN LOPEZ - sector agricultura"
   },
   {
     "from": 24,
-    "to": 41,
-    "value": 1.5,
-    "color": {
-      "color": "#8c3a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "CONGRESO - sector politica-regulaciones"
-  },
-  {
-    "from": 25,
-    "to": 41,
-    "value": 1.5,
-    "color": {
-      "color": "#8c3a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "OLIVEIRA SOARES - sector politica-regulaciones"
-  },
-  {
-    "from": 26,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "MAXIMILIANO MORENO - sector agricultura"
-  },
-  {
-    "from": 27,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "ESTADOS UNIDOS - sector agricultura"
-  },
-  {
-    "from": 28,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "PESCA DE LA NACION - sector agricultura"
-  },
-  {
-    "from": 29,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#8c4a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "ANGUS - sector ganaderia-carne"
-  },
-  {
-    "from": 30,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#8c4a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "MARCELO PAMIES - sector ganaderia-carne"
-  },
-  {
-    "from": 31,
-    "to": 45,
-    "value": 1.5,
-    "color": {
-      "color": "#6e7c68",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "UNION EUROPEA - sector lactea"
-  },
-  {
-    "from": 32,
-    "to": 44,
+    "to": 32,
     "value": 1.5,
     "color": {
       "color": "#5a8c3a",
       "opacity": 0.4
     },
     "arrows": "",
-    "title": "RUSIA - sector exportacion-comercio"
-  },
-  {
-    "from": 33,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#8c4a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "COLOMBO - sector ganaderia-carne"
-  },
-  {
-    "from": 34,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#8c4a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "PROVINCIA DE BUENOS AIRES - sector ganaderia-carne"
-  },
-  {
-    "from": 35,
-    "to": 45,
-    "value": 1.5,
-    "color": {
-      "color": "#6e7c68",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "CHINA - sector lactea"
-  },
-  {
-    "from": 36,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#8c4a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "EUDR - sector ganaderia-carne"
-  },
-  {
-    "from": 37,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#8c4a3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "SENASA - sector ganaderia-carne"
-  },
-  {
-    "from": 39,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "URUGUAY - sector agricultura"
-  },
-  {
-    "from": 40,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#4a8c3a",
-      "opacity": 0.4
-    },
-    "arrows": "",
-    "title": "MERCOSUR - sector agricultura"
-  },
-  {
-    "from": 0,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "ARGENTINA habla de ganaderia-carne (1 citas)"
-  },
-  {
-    "from": 1,
-    "to": 42,
-    "value": 2.0,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "BRASIL habla de agricultura (2 citas)"
-  },
-  {
-    "from": 1,
-    "to": 44,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "BRASIL habla de exportacion-comercio (1 citas)"
-  },
-  {
-    "from": 2,
-    "to": 41,
-    "value": 2.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "BOLSA DE CEREALES DE BUENOS AIRES habla de politica-regulaciones (3 citas)"
-  },
-  {
-    "from": 4,
-    "to": 41,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "IRAETA habla de politica-regulaciones (1 citas)"
-  },
-  {
-    "from": 4,
-    "to": 42,
-    "value": 3.0,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "IRAETA habla de agricultura (4 citas)"
-  },
-  {
-    "from": 4,
-    "to": 46,
-    "value": 2.0,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "IRAETA habla de costos-insumos (2 citas)"
-  },
-  {
-    "from": 5,
-    "to": 41,
-    "value": 4.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "GUSTAVO IDIGORAS habla de politica-regulaciones (7 citas)"
-  },
-  {
-    "from": 5,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "GUSTAVO IDIGORAS habla de agricultura (1 citas)"
-  },
-  {
-    "from": 7,
-    "to": 42,
-    "value": 9.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "COSTA habla de agricultura (17 citas)"
-  },
-  {
-    "from": 8,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "GOBIERNO habla de agricultura (1 citas)"
-  },
-  {
-    "from": 8,
-    "to": 44,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "GOBIERNO habla de exportacion-comercio (1 citas)"
-  },
-  {
-    "from": 9,
-    "to": 43,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "INTA habla de ganaderia-carne (1 citas)"
-  },
-  {
-    "from": 10,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "SERGIO IRAETA habla de agricultura (1 citas)"
-  },
-  {
-    "from": 22,
-    "to": 42,
-    "value": 1.5,
-    "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
-    },
-    "arrows": "to",
-    "title": "MARK STEVENSON habla de agricultura (1 citas)"
+    "title": "REINO UNIDO - sector exportacion-comercio"
   },
   {
     "from": 25,
-    "to": 46,
-    "value": 3.0,
+    "to": 41,
+    "value": 1.5,
     "color": {
-      "color": "#9b59b6",
-      "opacity": 0.7
+      "color": "#5a5a5a",
+      "opacity": 0.4
     },
-    "arrows": "to",
-    "title": "OLIVEIRA SOARES habla de costos-insumos (4 citas)"
+    "arrows": "",
+    "title": "FRANCO CALLEGARI - sector maquinarias-vehiculos"
+  },
+  {
+    "from": 26,
+    "to": 31,
+    "value": 1.5,
+    "color": {
+      "color": "#4a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "CHICAGO - sector agricultura"
+  },
+  {
+    "from": 27,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#5a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "BOLSA DE COMERCIO DE ROSARIO - sector empresas"
+  },
+  {
+    "from": 28,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "ESTADO - sector politica-regulaciones"
+  },
+  {
+    "from": 29,
+    "to": 33,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "ENRIQUE ALBERIONE - sector clima-rindes"
   },
   {
     "from": 30,
-    "to": 43,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#5a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "UIA - sector empresas"
+  },
+  {
+    "from": 1,
+    "to": 32,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "GOBIERNO BRITANICO habla de exportacion-comercio (1 citas)"
+  },
+  {
+    "from": 7,
+    "to": 34,
     "value": 2.0,
     "color": {
       "color": "#9b59b6",
       "opacity": 0.7
     },
     "arrows": "to",
-    "title": "MARCELO PAMIES habla de ganaderia-carne (2 citas)"
+    "title": "CAPUTO habla de empresas (2 citas)"
   },
   {
-    "from": 31,
-    "to": 43,
+    "from": 7,
+    "to": 36,
     "value": 2.0,
     "color": {
       "color": "#9b59b6",
       "opacity": 0.7
     },
     "arrows": "to",
-    "title": "UNION EUROPEA habla de ganaderia-carne (2 citas)"
+    "title": "CAPUTO habla de politica-regulaciones (2 citas)"
   },
   {
-    "from": 33,
-    "to": 43,
+    "from": 8,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "GRANOS habla de empresas (1 citas)"
+  },
+  {
+    "from": 19,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "LEY habla de politica-regulaciones (1 citas)"
+  },
+  {
+    "from": 20,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "GRUPO habla de empresas (1 citas)"
+  },
+  {
+    "from": 21,
+    "to": 39,
     "value": 2.0,
     "color": {
       "color": "#9b59b6",
       "opacity": 0.7
     },
     "arrows": "to",
-    "title": "COLOMBO habla de ganaderia-carne (2 citas)"
+    "title": "AACREA habla de ganaderia-carne (2 citas)"
   },
   {
-    "from": 38,
-    "to": 41,
+    "from": 27,
+    "to": 31,
     "value": 4.0,
     "color": {
       "color": "#9b59b6",
       "opacity": 0.7
     },
     "arrows": "to",
-    "title": "MARRA habla de politica-regulaciones (6 citas)"
+    "title": "BOLSA DE COMERCIO DE ROSARIO habla de agricultura (6 citas)"
   },
   {
-    "from": 38,
-    "to": 42,
-    "value": 3.0,
+    "from": 30,
+    "to": 34,
+    "value": 3.5,
     "color": {
       "color": "#9b59b6",
       "opacity": 0.7
     },
     "arrows": "to",
-    "title": "MARRA habla de agricultura (4 citas)"
+    "title": "UIA habla de empresas (5 citas)"
   },
   {
-    "from": 0,
-    "to": 1,
+    "from": 1,
+    "to": 0,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-ocurrencia (n=2)"
+  },
+  {
+    "from": 1,
+    "to": 6,
     "value": 6.0,
     "color": {
       "color": "#3498db"
@@ -1040,8 +754,8 @@
     "title": "Co-ocurrencia (n=6)"
   },
   {
-    "from": 0,
-    "to": 38,
+    "from": 2,
+    "to": 4,
     "value": 2.0,
     "color": {
       "color": "#3498db"
@@ -1050,280 +764,50 @@
     "title": "Co-ocurrencia (n=2)"
   },
   {
-    "from": 1,
-    "to": 0,
+    "from": 3,
+    "to": 15,
     "value": 2.0,
     "color": {
       "color": "#3498db"
     },
     "arrows": "",
     "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 1,
-    "to": 32,
-    "value": 2.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 4,
-    "to": 38,
-    "value": 2.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 5,
-    "to": 0,
-    "value": 3.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=3)"
-  },
-  {
-    "from": 5,
-    "to": 24,
-    "value": 2.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 6,
-    "to": 8,
-    "value": 4.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=4)"
   },
   {
     "from": 10,
-    "to": 2,
-    "value": 2.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 30,
-    "to": 9,
-    "value": 2.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 33,
-    "to": 34,
-    "value": 3.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=3)"
-  },
-  {
-    "from": 38,
-    "to": 16,
-    "value": 2.0,
-    "color": {
-      "color": "#3498db"
-    },
-    "arrows": "",
-    "title": "Co-ocurrencia (n=2)"
-  },
-  {
-    "from": 0,
-    "to": 1,
-    "value": 10.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 10 notas"
-  },
-  {
-    "from": 0,
-    "to": 2,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 2,
-    "value": 10.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 10 notas"
-  },
-  {
-    "from": 0,
-    "to": 3,
-    "value": 7.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 7 notas"
-  },
-  {
-    "from": 0,
-    "to": 4,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 0,
-    "to": 5,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 7,
-    "value": 6.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 6 notas"
-  },
-  {
-    "from": 0,
-    "to": 8,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 0,
-    "to": 9,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 10,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 0,
-    "to": 11,
-    "value": 7.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 7 notas"
-  },
-  {
-    "from": 0,
-    "to": 14,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 15,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 0,
-    "to": 16,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 19,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 0,
-    "to": 20,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 0,
-    "to": 21,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 0,
     "to": 22,
     "value": 2.0,
     "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-ocurrencia (n=2)"
+  },
+  {
+    "from": 23,
+    "to": 0,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-ocurrencia (n=2)"
+  },
+  {
+    "from": 24,
+    "to": 0,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-ocurrencia (n=2)"
+  },
+  {
+    "from": 0,
+    "to": 9,
+    "value": 2.0,
+    "color": {
       "color": "#7f8c8d"
     },
     "arrows": "",
@@ -1331,7 +815,7 @@
   },
   {
     "from": 0,
-    "to": 24,
+    "to": 12,
     "value": 2.0,
     "color": {
       "color": "#7f8c8d"
@@ -1350,58 +834,8 @@
     "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 0,
-    "to": 27,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 28,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 0,
-    "to": 35,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 39,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 0,
-    "to": 40,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
     "from": 1,
-    "to": 5,
+    "to": 6,
     "value": 3.0,
     "color": {
       "color": "#7f8c8d"
@@ -1411,23 +845,13 @@
   },
   {
     "from": 1,
-    "to": 15,
-    "value": 2.0,
+    "to": 14,
+    "value": 3.0,
     "color": {
       "color": "#7f8c8d"
     },
     "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 19,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
+    "title": "Co-mencion en 3 notas"
   },
   {
     "from": 1,
@@ -1440,208 +864,8 @@
     "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 1,
-    "to": 21,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 22,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 24,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 26,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 27,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 35,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 1,
-    "to": 39,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 1,
-    "to": 40,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 2,
-    "to": 3,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 2,
-    "to": 3,
-    "value": 8.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 8 notas"
-  },
-  {
     "from": 2,
     "to": 4,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 2,
-    "to": 7,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 2,
-    "to": 7,
-    "value": 5.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 5 notas"
-  },
-  {
-    "from": 2,
-    "to": 8,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 2,
-    "to": 10,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 2,
-    "to": 11,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 2,
-    "to": 11,
-    "value": 6.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 6 notas"
-  },
-  {
-    "from": 2,
-    "to": 14,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 2,
-    "to": 16,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 2,
-    "to": 16,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 2,
-    "to": 28,
     "value": 2.0,
     "color": {
       "color": "#7f8c8d"
@@ -1651,37 +875,37 @@
   },
   {
     "from": 3,
-    "to": 10,
-    "value": 4.0,
+    "to": 1,
+    "value": 2.0,
     "color": {
       "color": "#7f8c8d"
     },
     "arrows": "",
-    "title": "Co-mencion en 4 notas"
+    "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 4,
-    "to": 3,
-    "value": 3.0,
+    "from": 3,
+    "to": 14,
+    "value": 2.0,
     "color": {
       "color": "#7f8c8d"
     },
     "arrows": "",
-    "title": "Co-mencion en 3 notas"
+    "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 4,
-    "to": 10,
-    "value": 3.0,
+    "from": 3,
+    "to": 20,
+    "value": 2.0,
     "color": {
       "color": "#7f8c8d"
     },
     "arrows": "",
-    "title": "Co-mencion en 3 notas"
+    "title": "Co-mencion en 2 notas"
   },
   {
     "from": 5,
-    "to": 26,
+    "to": 9,
     "value": 2.0,
     "color": {
       "color": "#7f8c8d"
@@ -1690,88 +914,8 @@
     "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 6,
-    "to": 0,
-    "value": 5.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 5 notas"
-  },
-  {
-    "from": 6,
-    "to": 2,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 6,
-    "to": 3,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 6,
-    "to": 4,
-    "value": 4.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 4 notas"
-  },
-  {
-    "from": 6,
-    "to": 7,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 6,
-    "to": 8,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 6,
-    "to": 10,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 6,
-    "to": 11,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 6,
-    "to": 28,
+    "from": 5,
+    "to": 12,
     "value": 2.0,
     "color": {
       "color": "#7f8c8d"
@@ -1781,23 +925,13 @@
   },
   {
     "from": 7,
-    "to": 3,
+    "to": 1,
     "value": 3.0,
     "color": {
       "color": "#7f8c8d"
     },
     "arrows": "",
     "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 7,
-    "to": 11,
-    "value": 6.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 6 notas"
   },
   {
     "from": 7,
@@ -1810,28 +944,8 @@
     "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 7,
-    "to": 16,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 7,
-    "to": 28,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 8,
-    "to": 3,
+    "from": 12,
+    "to": 9,
     "value": 3.0,
     "color": {
       "color": "#7f8c8d"
@@ -1840,18 +954,58 @@
     "title": "Co-mencion en 3 notas"
   },
   {
-    "from": 8,
+    "from": 13,
+    "to": 11,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mencion en 2 notas"
+  },
+  {
+    "from": 20,
+    "to": 14,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mencion en 2 notas"
+  },
+  {
+    "from": 28,
+    "to": 1,
+    "value": 3.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mencion en 3 notas"
+  },
+  {
+    "from": 28,
+    "to": 6,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mencion en 2 notas"
+  },
+  {
+    "from": 29,
+    "to": 2,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mencion en 2 notas"
+  },
+  {
+    "from": 29,
     "to": 4,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 8,
-    "to": 10,
     "value": 2.0,
     "color": {
       "color": "#7f8c8d"
@@ -1860,694 +1014,164 @@
     "title": "Co-mencion en 2 notas"
   },
   {
-    "from": 9,
-    "to": 12,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 9,
-    "to": 30,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 9,
-    "to": 37,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 11,
-    "to": 3,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 13,
-    "to": 23,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 13,
-    "to": 29,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 13,
-    "to": 34,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 14,
-    "to": 3,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 14,
+    "from": 0,
     "to": 8,
-    "value": 2.0,
+    "value": 1.0,
     "color": {
-      "color": "#7f8c8d"
+      "color": "#e74c3c"
     },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
+    "arrows": "to",
+    "title": "SFL causal: BRASIL → devolver → GRANOS"
   },
   {
-    "from": 14,
-    "to": 11,
-    "value": 2.0,
+    "from": 0,
+    "to": 12,
+    "value": 1.0,
     "color": {
-      "color": "#7f8c8d"
+      "color": "#e74c3c"
     },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
+    "arrows": "to",
+    "title": "SFL causal: BRASIL → caer → CHINA"
   },
   {
-    "from": 15,
-    "to": 22,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 16,
-    "to": 3,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 16,
-    "to": 11,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
+    "from": 1,
     "to": 0,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
-    "to": 1,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
-    "to": 15,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
-    "to": 19,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
-    "to": 20,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
-    "to": 21,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 18,
-    "to": 22,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 19,
-    "to": 15,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 19,
-    "to": 20,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 19,
-    "to": 21,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 19,
-    "to": 22,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 20,
-    "to": 15,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 20,
-    "to": 21,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 20,
-    "to": 22,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 21,
-    "to": 15,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 21,
-    "to": 22,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 23,
-    "to": 34,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 24,
-    "to": 5,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 27,
-    "to": 5,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 27,
-    "to": 26,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 28,
-    "to": 3,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 28,
-    "to": 11,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 29,
-    "to": 23,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 29,
-    "to": 34,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 30,
-    "to": 12,
-    "value": 3.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 3 notas"
-  },
-  {
-    "from": 30,
-    "to": 37,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 35,
-    "to": 39,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 37,
-    "to": 12,
-    "value": 2.0,
-    "color": {
-      "color": "#7f8c8d"
-    },
-    "arrows": "",
-    "title": "Co-mencion en 2 notas"
-  },
-  {
-    "from": 0,
-    "to": 1,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: ARGENTINA → señalar → BRASIL"
+    "title": "SFL causal: GOBIERNO BRITANICO → analizar → BRASIL"
   },
   {
-    "from": 0,
-    "to": 1,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: ARGENTINA → aportar → BRASIL"
-  },
-  {
-    "from": 0,
-    "to": 1,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: ARGENTINA → comenzar → BRASIL"
-  },
-  {
-    "from": 0,
-    "to": 1,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: ARGENTINA → ganar → BRASIL"
-  },
-  {
-    "from": 0,
-    "to": 2,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: ARGENTINA → alcanzar → BOLSA DE CEREALES DE BUENOS AIRES"
-  },
-  {
-    "from": 0,
-    "to": 2,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: ARGENTINA → volver → BOLSA DE CEREALES DE BUENOS AIRES"
-  },
-  {
-    "from": 0,
-    "to": 3,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: ARGENTINA → acompañar → RICARDO MARRA"
-  },
-  {
-    "from": 0,
+    "from": 2,
     "to": 4,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: ARGENTINA → permitir → IRAETA"
+    "title": "SFL causal: INTA → brindar → NINO"
   },
   {
-    "from": 0,
-    "to": 31,
+    "from": 2,
+    "to": 4,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: ARGENTINA → plantear → UNION EUROPEA"
+    "title": "SFL causal: INTA → difundir → NINO"
   },
   {
-    "from": 1,
-    "to": 0,
+    "from": 3,
+    "to": 15,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: BRASIL → explicar → ARGENTINA"
-  },
-  {
-    "from": 1,
-    "to": 32,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: BRASIL → consumir → RUSIA"
-  },
-  {
-    "from": 1,
-    "to": 32,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: BRASIL → necesitar → RUSIA"
-  },
-  {
-    "from": 4,
-    "to": 0,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: IRAETA → asegurar → ARGENTINA"
-  },
-  {
-    "from": 4,
-    "to": 3,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: IRAETA → volver → RICARDO MARRA"
+    "title": "SFL causal: BELGRANO CARGAS → atravesar → CORDOBA"
   },
   {
     "from": 5,
-    "to": 0,
+    "to": 27,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: GUSTAVO IDIGORAS → plantear → ARGENTINA"
+    "title": "SFL causal: ARGENTINA → alcanzar → BOLSA DE COMERCIO DE ROSARIO"
   },
   {
-    "from": 5,
-    "to": 0,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: GUSTAVO IDIGORAS → sostener → ARGENTINA"
-  },
-  {
-    "from": 5,
-    "to": 0,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: GUSTAVO IDIGORAS → poner → ARGENTINA"
-  },
-  {
-    "from": 5,
-    "to": 0,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: GUSTAVO IDIGORAS → remarcar → ARGENTINA"
-  },
-  {
-    "from": 5,
-    "to": 24,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: GUSTAVO IDIGORAS → pedir → CONGRESO"
-  },
-  {
-    "from": 5,
+    "from": 8,
     "to": 26,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: GUSTAVO IDIGORAS → compartir → MAXIMILIANO MORENO"
-  },
-  {
-    "from": 7,
-    "to": 0,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: COSTA → señalar → ARGENTINA"
+    "title": "SFL causal: GRANOS → registrar → CHICAGO"
   },
   {
     "from": 10,
-    "to": 2,
+    "to": 6,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: SERGIO IRAETA → respaldar → BOLSA DE CEREALES DE BUENOS AIRES"
+    "title": "SFL causal: DECRETO → incorporar → SENASA"
+  },
+  {
+    "from": 10,
+    "to": 22,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SFL causal: DECRETO → trasladar → MINISTERIO DE SALUD"
   },
   {
     "from": 13,
-    "to": 0,
-    "value": 2.0,
+    "to": 11,
+    "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: AMADEO DERITO → afirmar → ARGENTINA"
+    "title": "SFL causal: TRIBUNAL GENERAL DE LA UNION EUROPEA → avalar → UNION EUROPEA"
+  },
+  {
+    "from": 17,
+    "to": 5,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SFL causal: AAPRESID → confirmar → ARGENTINA"
+  },
+  {
+    "from": 23,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SFL causal: NEHUEN LOPEZ → indicar → BRASIL"
+  },
+  {
+    "from": 24,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SFL causal: REINO UNIDO → analizar → BRASIL"
   },
   {
     "from": 25,
+    "to": 18,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SFL causal: FRANCO CALLEGARI → indicar → CUANTO"
+  },
+  {
+    "from": 27,
     "to": 0,
     "value": 1.0,
     "color": {
       "color": "#e74c3c"
     },
     "arrows": "to",
-    "title": "SFL causal: OLIVEIRA SOARES → destacar → ARGENTINA"
-  },
-  {
-    "from": 25,
-    "to": 0,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: OLIVEIRA SOARES → hablar → ARGENTINA"
-  },
-  {
-    "from": 25,
-    "to": 1,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: OLIVEIRA SOARES → asegurar → BRASIL"
-  },
-  {
-    "from": 31,
-    "to": 36,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: UNION EUROPEA → excluir → EUDR"
-  },
-  {
-    "from": 31,
-    "to": 36,
-    "value": 1.0,
-    "color": {
-      "color": "#e74c3c"
-    },
-    "arrows": "to",
-    "title": "SFL causal: UNION EUROPEA → incorporar → EUDR"
+    "title": "SFL causal: BOLSA DE COMERCIO DE ROSARIO → informar → BRASIL"
   }
 ]);
     var container = document.getElementById('mynetwork');

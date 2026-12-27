@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="alternate" hreflang="es" href="https://www.agroscope.com.ar/">
+  <link rel="alternate" hreflang="en" href="https://www.agroscope.com.ar/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.agroscope.com.ar/">
+  <script src="lang.js"></script>
   <title>AgroScope — Inteligencia Agroindustrial con Validación Empírica</title>
   <meta name="description" content="Sistema de inteligencia agroindustrial: prensa AR (14 medios), 31 fuentes externas (USDA, FAO, NOAA, BCR, CFTC, Matba-Rofex) y modelos ML re-backtesteados a diario. Score 0–100 por cultivo (en calibración) cada mañana.">
   <meta name="robots" content="index, follow">
@@ -31,6 +35,10 @@
         <a href="#precios">Precios</a>
         <a href="#faq">FAQ</a>
         <a href="#demo" class="btn btn-sm btn-primary">Demo gratuita</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <a href="index.html" data-lang="es" hreflang="es" lang="es" aria-current="true">ES</a>
+        <a href="en/index.html" data-lang="en" hreflang="en" lang="en">EN</a>
       </div>
       <button class="nav-toggle" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -602,15 +610,16 @@
           <input type="text" name="nombre" placeholder="Tu nombre" required>
           <input type="email" name="email" placeholder="Email corporativo" required>
         </div>
+        <input type="hidden" name="idioma" value="es">
         <div class="form-row">
           <input type="text" name="empresa" placeholder="Empresa">
           <select name="cargo">
             <option value="" disabled selected>Tu cargo</option>
-            <option>Director / Gerente</option>
-            <option>Asesor / Consultor</option>
-            <option>Productor</option>
-            <option>Marketing / Comercial</option>
-            <option>Otro</option>
+            <option value="Director / Gerente">Director / Gerente</option>
+            <option value="Asesor / Consultor">Asesor / Consultor</option>
+            <option value="Productor">Productor</option>
+            <option value="Marketing / Comercial">Marketing / Comercial</option>
+            <option value="Otro">Otro</option>
           </select>
         </div>
         <button type="submit" class="btn btn-amber btn-lg">Solicitar demo gratuita</button>

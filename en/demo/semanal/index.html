@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="alternate" hreflang="es" href="https://www.agroscope.com.ar/demo/semanal/">
+  <link rel="alternate" hreflang="en" href="https://www.agroscope.com.ar/en/demo/semanal/">
+  <link rel="alternate" hreflang="x-default" href="https://www.agroscope.com.ar/demo/semanal/">
+  <script src="../../../lang.js"></script>
+  <title>Weekly Report — AgroScope Demo</title>
+  <meta name="description" content="Interactive demo of the AgroScope weekly report: the week's trends, actors and patterns in Argentine agribusiness.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Weekly Report — AgroScope Demo">
+  <meta property="og:description" content="The week's trends, actors and patterns in agribusiness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../demo/demo-styles.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <a href="../../index.html" class="logo">
+        <img src="../../../logo-mark.svg" class="logo-mark" alt="AgroScope"><span class="logo-agro">Agro</span><span class="logo-scope">Scope</span>
+      </a>
+      <div class="topbar-center">
+        <span class="badge badge-semanal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Weekly Report
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <a href="../" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to demos
+        </a>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <a href="../../../demo/semanal/index.html" data-lang="es" hreflang="es" lang="es">ES</a>
+          <a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD AREA -->
+  <main>
+    <div class="demo-embed">
+      <iframe id="demo-iframe" src="dashboard.html" title="AgroScope Weekly Report" loading="lazy" scrolling="no" style="width:100%;border:none;"></iframe>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="demo-footer">
+    <div class="container">
+      <p><strong><span class="logo-agro">Agro</span><span class="logo-scope">Scope</span> Intelligence</strong> — Strategic intelligence for agribusiness &nbsp;|&nbsp; <a href="mailto:info@agroscope.com.ar">Contact</a></p>
+    </div>
+  </footer>
+
+  <!-- Iframe auto-resize: listen for postMessage from dashboard.html and adjust iframe height -->
+  <script>
+    (function () {
+      var iframe = document.getElementById('demo-iframe');
+      if (!iframe) return;
+      var receivedHeight = false;
+
+      window.addEventListener('message', function (event) {
+        var data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'agroscope-resize' && typeof data.height === 'number' && data.height > 0) {
+          iframe.style.height = data.height + 'px';
+          receivedHeight = true;
+        }
+      }, false);
+
+      // Fallback: if no resize message arrives within 3s, apply a sensible min-height
+      setTimeout(function () {
+        if (!receivedHeight) {
+          iframe.style.minHeight = '80vh';
+        }
+      }, 3000);
+    })();
+  </script>
+
+<!-- agroscope-i18n: en; traducido desde index.html --></body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Relationships among the main actors — export duties</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1em; }
+    #mynetwork { width: 100%; height: 800px; border: 1px solid lightgray; }
+    .info { color: #666; font-size: 0.9em; margin-bottom: 0.5em; }
+    .leyenda { font-size: 0.95em; margin-bottom: 1em; }
+    div.vis-tooltip { white-space: pre-line; }
+  </style>
+  <script type="text/javascript"
+    src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Relationships among the main actors — export duties</h1>
+  <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6e7c68;margin:0 0 10px 0;max-width:760px">Each node is one of the day's actors; the lines connect those who appear together in the news. Color and thickness show how closely related they are and whether there is tension between them.</p>
+  <p class="info">24 actors · 32 relationships. Line thickness shows how many times the relationship recurs.</p>
+  <p class="leyenda"><span style="color:#e74c3c">&#9632;</span> One acts on the other (32 drawn / 295 detected)</p>
+  <div id="mynetwork"></div>
+  <script type="text/javascript">
+    var nodes = new vis.DataSet([
+  {
+    "id": 0,
+    "label": "ARGENTINA",
+    "value": 34,
+    "title": "ARGENTINA\nDegree: 34"
+  },
+  {
+    "id": 1,
+    "label": "MILEI",
+    "value": 19,
+    "title": "MILEI\nDegree: 19"
+  },
+  {
+    "id": 2,
+    "label": "EXPORT DUTIES",
+    "value": 18,
+    "title": "EXPORT DUTIES\nDegree: 18"
+  },
+  {
+    "id": 3,
+    "label": "FARM SECTOR",
+    "value": 17,
+    "title": "CAMPO\nDegree: 17"
+  },
+  {
+    "id": 4,
+    "label": "SOCIEDAD RURAL ARGENTINA",
+    "value": 11,
+    "title": "SOCIEDAD RURAL ARGENTINA\nDegree: 11"
+  },
+  {
+    "id": 5,
+    "label": "PRESIDENT",
+    "value": 11,
+    "title": "PRESIDENT\nDegree: 11"
+  },
+  {
+    "id": 6,
+    "label": "CUT",
+    "value": 9,
+    "title": "CUT\nDegree: 9"
+  },
+  {
+    "id": 7,
+    "label": "AGRO",
+    "value": 9,
+    "title": "AGRO\nDegree: 9"
+  },
+  {
+    "id": 8,
+    "label": "FADA",
+    "value": 8,
+    "title": "FADA\nDegree: 8"
+  },
+  {
+    "id": 9,
+    "label": "ACEITERA GENERAL DEHEZA",
+    "value": 7,
+    "title": "ACEITERA GENERAL DEHEZA\nDegree: 7"
+  },
+  {
+    "id": 10,
+    "label": "CUSTOMS",
+    "value": 7,
+    "title": "ADUANA\nDegree: 7"
+  },
+  {
+    "id": 11,
+    "label": "CONGRESS",
+    "value": 7,
+    "title": "CONGRESS\nDegree: 7"
+  },
+  {
+    "id": 12,
+    "label": "JUMP",
+    "value": 6,
+    "title": "JUMP\nDegree: 6"
+  },
+  {
+    "id": 13,
+    "label": "EXPORTS WORTH US$",
+    "value": 6,
+    "title": "EXPORTS IN US$\nDegree: 6"
+  },
+  {
+    "id": 14,
+    "label": "BOLSA DE COMERCIO",
+    "value": 5,
+    "title": "BOLSA DE COMERCIO\nDegree: 5"
+  },
+  {
+    "id": 15,
+    "label": "EUROPE",
+    "value": 5,
+    "title": "EUROPA\nDegree: 5"
+  },
+  {
+    "id": 16,
+    "label": "BRAZIL",
+    "value": 5,
+    "title": "BRASIL\nDegree: 5"
+  },
+  {
+    "id": 17,
+    "label": "CHINA",
+    "value": 5,
+    "title": "CHINA\nDegree: 5"
+  },
+  {
+    "id": 18,
+    "label": "CONFEDERACIONES RURALES ARGENTINAS",
+    "value": 4,
+    "title": "CONFEDERACIONES RURALES ARGENTINAS\nDegree: 4"
+  },
+  {
+    "id": 19,
+    "label": "JUSTICE",
+    "value": 4,
+    "title": "JUDICIARY\nDegree: 4"
+  },
+  {
+    "id": 20,
+    "label": "CONINAGRO",
+    "value": 4,
+    "title": "CONINAGRO\nDegree: 4"
+  },
+  {
+    "id": 21,
+    "label": "FRIGERIO",
+    "value": 4,
+    "title": "FRIGERIO\nDegree: 4"
+  },
+  {
+    "id": 22,
+    "label": "SOYBEANS",
+    "value": 4,
+    "title": "SOYBEANS\nDegree: 4"
+  },
+  {
+    "id": 23,
+    "label": "SECRETARIAT OF AGRICULTURE",
+    "value": 4,
+    "title": "SECRETARIAT OF AGRICULTURE\nDegree: 4"
+  }
+]);
+    var edges = new vis.DataSet([
+  {
+    "from": 0,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 leave \u2192 MILEI"
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 champion \u2192 EXPORT DUTIES"
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 allow \u2192 FARM SECTOR"
+  },
+  {
+    "from": 0,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 need \u2192 EXPORTS"
+  },
+  {
+    "from": 0,
+    "to": 16,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 arrive \u2192 BRAZIL"
+  },
+  {
+    "from": 0,
+    "to": 16,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 record \u2192 BRASIL"
+  },
+  {
+    "from": 0,
+    "to": 16,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 believe \u2192 BRAZIL"
+  },
+  {
+    "from": 0,
+    "to": 23,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA \u2192 reach \u2192 SECRETARIA DE AGRICULTURA"
+  },
+  {
+    "from": 1,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI \u2192 return \u2192 EXPORT DUTIES"
+  },
+  {
+    "from": 1,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI \u2192 affirm \u2192 FARM SECTOR"
+  },
+  {
+    "from": 1,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI \u2192 return \u2192 FARM SECTOR"
+  },
+  {
+    "from": 1,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MILEI \u2192 return \u2192 SOCIEDAD RURAL ARGENTINA"
+  },
+  {
+    "from": 2,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "EXPORT DUTIES \u2192 allow \u2192 FADA"
+  },
+  {
+    "from": 3,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "FARM SECTOR \u2192 occupy \u2192 SOCIEDAD RURAL ARGENTINA"
+  },
+  {
+    "from": 4,
+    "to": 12,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOCIEDAD RURAL ARGENTINA \u2192 acknowledge \u2192 SALTO"
+  },
+  {
+    "from": 4,
+    "to": 15,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOCIEDAD RURAL ARGENTINA \u2192 highlight \u2192 EUROPA"
+  },
+  {
+    "from": 5,
+    "to": 1,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENT \u2192 say \u2192 MILEI"
+  },
+  {
+    "from": 5,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENT \u2192 say \u2192 EXPORT DUTIES"
+  },
+  {
+    "from": 5,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENT \u2192 raise \u2192 EXPORTS"
+  },
+  {
+    "from": 5,
+    "to": 15,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENT \u2192 speak \u2192 EUROPE"
+  },
+  {
+    "from": 5,
+    "to": 22,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "PRESIDENT \u2192 point out \u2192 SOYBEANS"
+  },
+  {
+    "from": 6,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CUT \u2192 leave \u2192 CUSTOMS"
+  },
+  {
+    "from": 7,
+    "to": 11,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "AGRO \u2192 want \u2192 CONGRESS"
+  },
+  {
+    "from": 8,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "FADA \u2192 reveal \u2192 ARGENTINA"
+  },
+  {
+    "from": 9,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ACEITERA GENERAL DEHEZA \u2192 pay \u2192 CUSTOMS"
+  },
+  {
+    "from": 9,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ACEITERA GENERAL DEHEZA \u2192 request \u2192 CUSTOMS"
+  },
+  {
+    "from": 10,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CUSTOMS \u2192 lead \u2192 CUT"
+  },
+  {
+    "from": 18,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CONFEDERACIONES RURALES ARGENTINAS \u2192 tour \u2192 ARGENTINA"
+  },
+  {
+    "from": 19,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "COURTS \u2192 order \u2192 ACEITERA GENERAL DEHEZA"
+  },
+  {
+    "from": 19,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "COURTS \u2192 declare \u2192 ACEITERA GENERAL DEHEZA"
+  },
+  {
+    "from": 19,
+    "to": 9,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "COURTS \u2192 acknowledge \u2192 ACEITERA GENERAL DEHEZA"
+  },
+  {
+    "from": 21,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "FRIGERIO \u2192 question \u2192 EXPORT DUTIES"
+  }
+]);
+    var container = document.getElementById('mynetwork');
+    var data = { nodes: nodes, edges: edges };
+    var options = {
+      nodes: {
+        shape: 'dot',
+        scaling: { min: 8, max: 45 },
+        font: { size: 13, face: 'arial' }
+      },
+      edges: {
+        smooth: { type: 'continuous' },
+        scaling: { min: 1, max: 6 }
+      },
+      physics: {
+        stabilization: { iterations: 200 },
+        barnesHut: {
+          gravitationalConstant: -18000,
+          springLength: 130,
+          springConstant: 0.04
+        }
+      },
+      interaction: {
+        tooltipDelay: 100,
+        hover: true
+      }
+    };
+    var network = new vis.Network(container, data, options);
+  </script>
+<!-- agroscope-i18n: en; traducido desde red_actores_multicapa.html --><a class="agroscope-i18n-volver" translate="no" lang="es" hreflang="es" href="../../../../demo/temas/retenciones/red_actores_multicapa.html" style="position:fixed;right:12px;bottom:12px;z-index:2147483000;padding:6px 12px;border-radius:999px;background:#fff;color:#3f5139;border:1px solid #c8d5c0;font:600 12px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12)">Versión en español</a><style>@media print{.agroscope-i18n-volver{display:none}}</style></body>
+</html>

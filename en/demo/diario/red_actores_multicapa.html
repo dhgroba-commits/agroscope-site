@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Multilayer Network — Dec 21, 2026</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1em; }
+    #mynetwork { width: 100%; height: 800px; border: 1px solid lightgray; }
+    .info { color: #666; font-size: 0.9em; margin-bottom: 0.5em; }
+    .leyenda { font-size: 0.95em; margin-bottom: 1em; }
+    div.vis-tooltip { white-space: pre-line; }
+  </style>
+  <script type="text/javascript"
+    src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Multilayer Network — Dec 21, 2026</h1>
+  <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6e7c68;margin:0 0 10px 0;max-width:760px">Each node is one of the day's actors; the lines connect those who appear together in the news. Color and thickness show how closely related they are and whether there is tension between them.</p>
+  <p class="info">42 actors &middot; 81 relationships &middot;
+    Requires internet connection (vis.js CDN)</p>
+  <p class="leyenda"><span style="color:#3498db">&#9632;</span> SVO co-occurrence (7 drawn / 30 detected) &nbsp;&middot;&nbsp; <span style="color:#e74c3c">&#9632;</span> Causal SFL (16 drawn / 132 detected) &nbsp;&middot;&nbsp; <span style="color:#7f8c8d">&#9632;</span> Co-mention in stories (21 drawn / 36 detected) &nbsp;&middot;&nbsp; <span style="color:#4a8c3a">&#9632;</span> Sector affiliation (28 drawn / 28 detected) &nbsp;&middot;&nbsp; <span style="color:#9b59b6">&#9632;</span> Quotes: who talks about what (9 drawn / 9 detected)</p>
+  <div id="mynetwork"></div>
+  <script type="text/javascript">
+    var nodes = new vis.DataSet([
+  {
+    "id": 0,
+    "label": "BRAZIL",
+    "value": 20,
+    "title": "BRASIL\nDegree: 20\nType: COUNTRY\nSector: agriculture\nPageRank: 0.0036\nRanking score: 0.640\nPressure: low",
+    "color": "#4a8c3a"
+  },
+  {
+    "id": 1,
+    "label": "BRITISH GOVERNMENT",
+    "value": 10,
+    "title": "BRITISH GOVERNMENT\nDegree: 10\nSector: exports-trade\nPageRank: 0.0009\nPressure: low",
+    "color": "#5a8c3a"
+  },
+  {
+    "id": 2,
+    "label": "INTA",
+    "value": 9,
+    "title": "INTA\nDegree: 9\nType: INSTITUTION\nSector: weather-yields\nPageRank: 0.0019\nRanking score: 0.548\nPressure: high",
+    "color": "#3a8c8c"
+  },
+  {
+    "id": 3,
+    "label": "BELGRANO CARGAS",
+    "value": 8,
+    "title": "BELGRANO CARGAS\nDegree: 8\nType: INSTITUTION\nSector: companies\nPageRank: 0.0019\nRanking score: 0.242\nPressure: low",
+    "color": "#5a3a8c"
+  },
+  {
+    "id": 4,
+    "label": "NINO",
+    "value": 7,
+    "title": "NINO\nDegree: 7\nSector: weather-yields\nPageRank: 0.0025\nPressure: low",
+    "color": "#3a8c8c"
+  },
+  {
+    "id": 5,
+    "label": "ARGENTINA",
+    "value": 7,
+    "title": "ARGENTINA\nDegree: 7\nSector: economy\nPageRank: 0.0040\nPressure: medium",
+    "color": "#3a5a8c"
+  },
+  {
+    "id": 6,
+    "label": "SENASA",
+    "value": 6,
+    "title": "SENASA\nDegree: 6\nType: INSTITUTION\nSector: policy-regulation\nPageRank: 0.0030\nRanking score: 0.386\nPressure: low",
+    "color": "#8c3a3a"
+  },
+  {
+    "id": 7,
+    "label": "CAPUTO",
+    "value": 5,
+    "title": "CAPUTO\nDegree: 5\nType: PERSON\nSector: policy-regulation\nPageRank: 0.0034\nRanking score: 0.467\nPressure: medium",
+    "color": "#8c3a3a"
+  },
+  {
+    "id": 8,
+    "label": "GRAINS",
+    "value": 5,
+    "title": "GRAINS\nDegree: 5\nSector: regional\nPageRank: 0.0011\nPressure: low",
+    "color": "#3a8c5a"
+  },
+  {
+    "id": 9,
+    "label": "UNITED STATES",
+    "value": 5,
+    "title": "UNITED STATES\nDegree: 5\nSector: economy\nPageRank: 0.0009\nPressure: low",
+    "color": "#3a5a8c"
+  },
+  {
+    "id": 10,
+    "label": "DECREE",
+    "value": 4,
+    "title": "DECREE\nDegree: 4\nPageRank: 0.0021\nPressure: medium"
+  },
+  {
+    "id": 11,
+    "label": "EUROPEAN UNION",
+    "value": 4,
+    "title": "EUROPEAN UNION\nDegree: 4\nSector: costs-inputs\nPageRank: 0.0012\nPressure: medium",
+    "color": "#7a3a8c"
+  },
+  {
+    "id": 12,
+    "label": "CHINA",
+    "value": 4,
+    "title": "CHINA\nDegree: 4\nType: COUNTRY\nSector: economy\nPageRank: 0.0010\nRanking score: 0.317\nPressure: low",
+    "color": "#3a5a8c"
+  },
+  {
+    "id": 13,
+    "label": "GENERAL COURT OF THE EUROPEAN UNION",
+    "value": 4,
+    "title": "TRIBUNAL GENERAL DE LA UNION EUROPEA\nDegree: 4\nSector: costs-inputs\nPageRank: 0.0005\nPressure: medium",
+    "color": "#7a3a8c"
+  },
+  {
+    "id": 14,
+    "label": "MAYABEL",
+    "value": 4,
+    "title": "MAYABEL\nDegree: 4\nSector: policy-regulation\nPageRank: 0.0007",
+    "color": "#8c3a3a"
+  },
+  {
+    "id": 15,
+    "label": "CORDOBA",
+    "value": 3,
+    "title": "CORDOBA\nDegree: 3\nPageRank: 0.0012\nPressure: medium"
+  },
+  {
+    "id": 16,
+    "label": "SANTIAGO SCIOLI",
+    "value": 3,
+    "title": "SANTIAGO SCIOLI\nDegree: 3\nType: PERSON\nSector: agriculture\nPageRank: 0.0014\nRanking score: 0.679\nPressure: high",
+    "color": "#4a8c3a"
+  },
+  {
+    "id": 17,
+    "label": "AAPRESID",
+    "value": 3,
+    "title": "AAPRESID\nDegree: 3\nSector: weather-yields\nPageRank: 0.0011\nPressure: medium",
+    "color": "#3a8c8c"
+  },
+  {
+    "id": 18,
+    "label": "HOW MUCH",
+    "value": 3,
+    "title": "CUANTO\nDegree: 3\nSector: livestock-beef\nPageRank: 0.0007\nPressure: medium",
+    "color": "#8c4a3a"
+  },
+  {
+    "id": 19,
+    "label": "LAW",
+    "value": 3,
+    "title": "LAW\nDegree: 3\nPageRank: 0.0015\nPressure: high"
+  },
+  {
+    "id": 20,
+    "label": "GROUP",
+    "value": 3,
+    "title": "GRUPO\nDegree: 3\nSector: companies\nPageRank: 0.0012",
+    "color": "#5a3a8c"
+  },
+  {
+    "id": 21,
+    "label": "AACREA",
+    "value": 2,
+    "title": "AACREA\nDegree: 2\nType: INSTITUTION\nSector: livestock-beef\nPageRank: 0.0011\nRanking score: 0.192\nPressure: low",
+    "color": "#8c4a3a"
+  },
+  {
+    "id": 22,
+    "label": "MINISTRY OF HEALTH",
+    "value": 2,
+    "title": "HEALTH MINISTRY\nDegree: 2\nSector: health-pests\nPageRank: 0.0006\nPressure: low",
+    "color": "#8c3a5a"
+  },
+  {
+    "id": 23,
+    "label": "NEHUEN LOPEZ",
+    "value": 2,
+    "title": "NEHUEN LOPEZ\nDegree: 2\nSector: agriculture\nPageRank: 0.0009\nPressure: low",
+    "color": "#4a8c3a"
+  },
+  {
+    "id": 24,
+    "label": "UNITED KINGDOM",
+    "value": 2,
+    "title": "UNITED KINGDOM\nDegree: 2\nSector: exports-trade\nPageRank: 0.0015\nPressure: low",
+    "color": "#5a8c3a"
+  },
+  {
+    "id": 25,
+    "label": "FRANCO CALLEGARI",
+    "value": 2,
+    "title": "FRANCO CALLEGARI\nDegree: 2\nType: PERSON\nSector: machinery-vehicles\nPageRank: 0.0007\nRanking score: 0.192\nPressure: medium",
+    "color": "#5a5a5a"
+  },
+  {
+    "id": 26,
+    "label": "CHICAGO",
+    "value": 2,
+    "title": "CHICAGO\nDegree: 2\nType: LOCATION\nSector: agriculture\nPageRank: 0.0011\nRanking score: 0.461\nPressure: high",
+    "color": "#4a8c3a"
+  },
+  {
+    "id": 27,
+    "label": "BOLSA DE COMERCIO DE ROSARIO",
+    "value": 2,
+    "title": "BOLSA DE COMERCIO DE ROSARIO\nDegree: 2\nType: INSTITUTION\nSector: companies\nPageRank: 0.0007\nRanking score: 0.178\nPressure: low",
+    "color": "#5a3a8c"
+  },
+  {
+    "id": 28,
+    "label": "STATUS",
+    "value": 2,
+    "title": "ESTADO\nDegree: 2\nType: LOCATION\nSector: policy-regulation\nPageRank: 0.0010\nRanking score: 0.189",
+    "color": "#8c3a3a"
+  },
+  {
+    "id": 29,
+    "label": "ENRIQUE ALBERIONE",
+    "value": 2,
+    "title": "ENRIQUE ALBERIONE\nDegree: 2\nType: PERSON\nSector: weather-yields\nPageRank: 0.0001\nRanking score: 0.211",
+    "color": "#3a8c8c"
+  },
+  {
+    "id": 30,
+    "label": "UIA",
+    "value": 1,
+    "title": "UIA\nDegree: 1\nType: INSTITUTION\nSector: companies\nPageRank: 0.0019\nRanking score: 0.286\nPressure: low",
+    "color": "#5a3a8c"
+  },
+  {
+    "id": 31,
+    "label": "AGRICULTURE",
+    "value": 28,
+    "title": "Sector/topic: agriculture",
+    "color": "#4a8c3a",
+    "shape": "box"
+  },
+  {
+    "id": 32,
+    "label": "EXPORTACION-COMERCIO",
+    "value": 28,
+    "title": "Sector/topic: exports-trade",
+    "color": "#5a8c3a",
+    "shape": "box"
+  },
+  {
+    "id": 33,
+    "label": "CLIMA-RINDES",
+    "value": 28,
+    "title": "Sector/topic: weather-yields",
+    "color": "#3a8c8c",
+    "shape": "box"
+  },
+  {
+    "id": 34,
+    "label": "COMPANIES",
+    "value": 28,
+    "title": "Sector/topic: companies",
+    "color": "#5a3a8c",
+    "shape": "box"
+  },
+  {
+    "id": 35,
+    "label": "ECONOMY",
+    "value": 28,
+    "title": "Sector/topic: economy",
+    "color": "#3a5a8c",
+    "shape": "box"
+  },
+  {
+    "id": 36,
+    "label": "POLITICA-REGULACIONES",
+    "value": 28,
+    "title": "Sector/topic: policy-regulation",
+    "color": "#8c3a3a",
+    "shape": "box"
+  },
+  {
+    "id": 37,
+    "label": "REGIONAL",
+    "value": 28,
+    "title": "Sector/topic: regional",
+    "color": "#3a8c5a",
+    "shape": "box"
+  },
+  {
+    "id": 38,
+    "label": "COSTOS-INSUMOS",
+    "value": 28,
+    "title": "Sector/topic: costs-inputs",
+    "color": "#7a3a8c",
+    "shape": "box"
+  },
+  {
+    "id": 39,
+    "label": "GANADERIA-CARNE",
+    "value": 28,
+    "title": "Sector/topic: livestock-beef",
+    "color": "#8c4a3a",
+    "shape": "box"
+  },
+  {
+    "id": 40,
+    "label": "SANIDAD-PLAGAS",
+    "value": 28,
+    "title": "Sector/topic: health-pests",
+    "color": "#8c3a5a",
+    "shape": "box"
+  },
+  {
+    "id": 41,
+    "label": "MAQUINARIAS-VEHICULOS",
+    "value": 28,
+    "title": "Sector/topic: machinery-vehicles",
+    "color": "#5a5a5a",
+    "shape": "box"
+  }
+]);
+    var edges = new vis.DataSet([
+  {
+    "from": 0,
+    "to": 31,
+    "value": 1.5,
+    "color": {
+      "color": "#4a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "BRAZIL - agriculture sector"
+  },
+  {
+    "from": 1,
+    "to": 32,
+    "value": 1.5,
+    "color": {
+      "color": "#5a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "BRITISH GOVERNMENT - exports-trade sector"
+  },
+  {
+    "from": 2,
+    "to": 33,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "INTA - weather-yields sector"
+  },
+  {
+    "from": 3,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#5a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "BELGRANO CARGAS - companies sector"
+  },
+  {
+    "from": 4,
+    "to": 33,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "NINO - weather-yields sector"
+  },
+  {
+    "from": 5,
+    "to": 35,
+    "value": 1.5,
+    "color": {
+      "color": "#3a5a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "ARGENTINA - economy sector"
+  },
+  {
+    "from": 6,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "SENASA - policy-regulation sector"
+  },
+  {
+    "from": 7,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "CAPUTO - policy-regulation sector"
+  },
+  {
+    "from": 8,
+    "to": 37,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c5a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "GRAINS - regional sector"
+  },
+  {
+    "from": 9,
+    "to": 35,
+    "value": 1.5,
+    "color": {
+      "color": "#3a5a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "UNITED STATES - economy sector"
+  },
+  {
+    "from": 11,
+    "to": 38,
+    "value": 1.5,
+    "color": {
+      "color": "#7a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "EUROPEAN UNION - costs-inputs sector"
+  },
+  {
+    "from": 12,
+    "to": 35,
+    "value": 1.5,
+    "color": {
+      "color": "#3a5a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "CHINA - economy sector"
+  },
+  {
+    "from": 13,
+    "to": 38,
+    "value": 1.5,
+    "color": {
+      "color": "#7a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "GENERAL COURT OF THE EUROPEAN UNION - sector costs-inputs"
+  },
+  {
+    "from": 14,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "MAYABEL - policy-regulation sector"
+  },
+  {
+    "from": 16,
+    "to": 31,
+    "value": 1.5,
+    "color": {
+      "color": "#4a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "SANTIAGO SCIOLI - agriculture sector"
+  },
+  {
+    "from": 17,
+    "to": 33,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "AAPRESID - weather-yields sector"
+  },
+  {
+    "from": 18,
+    "to": 39,
+    "value": 1.5,
+    "color": {
+      "color": "#8c4a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "CUANTO - livestock-beef sector"
+  },
+  {
+    "from": 20,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#5a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "GROUP - companies sector"
+  },
+  {
+    "from": 21,
+    "to": 39,
+    "value": 1.5,
+    "color": {
+      "color": "#8c4a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "AACREA - livestock-beef sector"
+  },
+  {
+    "from": 22,
+    "to": 40,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a5a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "MINISTRY OF HEALTH - health-pests sector"
+  },
+  {
+    "from": 23,
+    "to": 31,
+    "value": 1.5,
+    "color": {
+      "color": "#4a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "NEHUEN LOPEZ - agriculture sector"
+  },
+  {
+    "from": 24,
+    "to": 32,
+    "value": 1.5,
+    "color": {
+      "color": "#5a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "UNITED KINGDOM - exports-trade sector"
+  },
+  {
+    "from": 25,
+    "to": 41,
+    "value": 1.5,
+    "color": {
+      "color": "#5a5a5a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "FRANCO CALLEGARI - machinery-vehicles sector"
+  },
+  {
+    "from": 26,
+    "to": 31,
+    "value": 1.5,
+    "color": {
+      "color": "#4a8c3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "CHICAGO - agriculture sector"
+  },
+  {
+    "from": 27,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#5a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "BOLSA DE COMERCIO DE ROSARIO - companies sector"
+  },
+  {
+    "from": 28,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#8c3a3a",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "STATE - policy-regulation sector"
+  },
+  {
+    "from": 29,
+    "to": 33,
+    "value": 1.5,
+    "color": {
+      "color": "#3a8c8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "ENRIQUE ALBERIONE - weather-yields sector"
+  },
+  {
+    "from": 30,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#5a3a8c",
+      "opacity": 0.4
+    },
+    "arrows": "",
+    "title": "UIA - business sector"
+  },
+  {
+    "from": 1,
+    "to": 32,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "BRITISH GOVERNMENT talks about exports-trade (1 quote)"
+  },
+  {
+    "from": 7,
+    "to": 34,
+    "value": 2.0,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "CAPUTO on companies (2 quotes)"
+  },
+  {
+    "from": 7,
+    "to": 36,
+    "value": 2.0,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "CAPUTO discusses policy-regulation (2 quotes)"
+  },
+  {
+    "from": 8,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "GRANOS on companies (1 quote)"
+  },
+  {
+    "from": 19,
+    "to": 36,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "LAW discusses policy-regulation (1 quote)"
+  },
+  {
+    "from": 20,
+    "to": 34,
+    "value": 1.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "GRUPO on companies (1 quote)"
+  },
+  {
+    "from": 21,
+    "to": 39,
+    "value": 2.0,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "AACREA talks about livestock-beef (2 quotes)"
+  },
+  {
+    "from": 27,
+    "to": 31,
+    "value": 4.0,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "BOLSA DE COMERCIO DE ROSARIO talks about agriculture (6 quotes)"
+  },
+  {
+    "from": 30,
+    "to": 34,
+    "value": 3.5,
+    "color": {
+      "color": "#9b59b6",
+      "opacity": 0.7
+    },
+    "arrows": "to",
+    "title": "UIA on companies (5 quotes)"
+  },
+  {
+    "from": 1,
+    "to": 0,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=2)"
+  },
+  {
+    "from": 1,
+    "to": 6,
+    "value": 6.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=6)"
+  },
+  {
+    "from": 2,
+    "to": 4,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=2)"
+  },
+  {
+    "from": 3,
+    "to": 15,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=2)"
+  },
+  {
+    "from": 10,
+    "to": 22,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=2)"
+  },
+  {
+    "from": 23,
+    "to": 0,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=2)"
+  },
+  {
+    "from": 24,
+    "to": 0,
+    "value": 2.0,
+    "color": {
+      "color": "#3498db"
+    },
+    "arrows": "",
+    "title": "Co-occurrence (n=2)"
+  },
+  {
+    "from": 0,
+    "to": 9,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 0,
+    "to": 12,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 0,
+    "to": 26,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 1,
+    "to": 6,
+    "value": 3.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 3 stories"
+  },
+  {
+    "from": 1,
+    "to": 14,
+    "value": 3.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 3 stories"
+  },
+  {
+    "from": 1,
+    "to": 20,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 2,
+    "to": 4,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 3,
+    "to": 1,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 3,
+    "to": 14,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 3,
+    "to": 20,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 5,
+    "to": 9,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 5,
+    "to": 12,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 7,
+    "to": 1,
+    "value": 3.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 3 stories"
+  },
+  {
+    "from": 7,
+    "to": 14,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 12,
+    "to": 9,
+    "value": 3.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 3 stories"
+  },
+  {
+    "from": 13,
+    "to": 11,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 20,
+    "to": 14,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 28,
+    "to": 1,
+    "value": 3.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 3 stories"
+  },
+  {
+    "from": 28,
+    "to": 6,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 29,
+    "to": 2,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 29,
+    "to": 4,
+    "value": 2.0,
+    "color": {
+      "color": "#7f8c8d"
+    },
+    "arrows": "",
+    "title": "Co-mentioned in 2 stories"
+  },
+  {
+    "from": 0,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: BRAZIL \u2192 return \u2192 GRAINS"
+  },
+  {
+    "from": 0,
+    "to": 12,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: BRAZIL \u2192 fall \u2192 CHINA"
+  },
+  {
+    "from": 1,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: BRITISH GOVERNMENT \u2192 analyze \u2192 BRAZIL"
+  },
+  {
+    "from": 2,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: INTA \u2192 provide \u2192 NINO"
+  },
+  {
+    "from": 2,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: INTA \u2192 disseminate \u2192 NINO"
+  },
+  {
+    "from": 3,
+    "to": 15,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: BELGRANO CARGAS \u2192 cross \u2192 CORDOBA"
+  },
+  {
+    "from": 5,
+    "to": 27,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: ARGENTINA \u2192 reach \u2192 BOLSA DE COMERCIO DE ROSARIO"
+  },
+  {
+    "from": 8,
+    "to": 26,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: GRAINS \u2192 record \u2192 CHICAGO"
+  },
+  {
+    "from": 10,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: DECREE \u2192 incorporate \u2192 SENASA"
+  },
+  {
+    "from": 10,
+    "to": 22,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: DECREE \u2192 transfer \u2192 HEALTH MINISTRY"
+  },
+  {
+    "from": 13,
+    "to": 11,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: GENERAL COURT OF THE EUROPEAN UNION \u2192 uphold \u2192 EUROPEAN UNION"
+  },
+  {
+    "from": 17,
+    "to": 5,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: AAPRESID \u2192 confirm \u2192 ARGENTINA"
+  },
+  {
+    "from": 23,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: NEHUEN LOPEZ \u2192 indicate \u2192 BRAZIL"
+  },
+  {
+    "from": 24,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: UNITED KINGDOM \u2192 analyze \u2192 BRAZIL"
+  },
+  {
+    "from": 25,
+    "to": 18,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: FRANCO CALLEGARI \u2192 indicate \u2192 CUANTO"
+  },
+  {
+    "from": 27,
+    "to": 0,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "Causal SFL: BOLSA DE COMERCIO DE ROSARIO \u2192 report \u2192 BRAZIL"
+  }
+]);
+    var container = document.getElementById('mynetwork');
+    var data = { nodes: nodes, edges: edges };
+    var options = {
+      nodes: {
+        shape: 'dot',
+        scaling: { min: 8, max: 45 },
+        font: { size: 13, face: 'arial' }
+      },
+      edges: {
+        smooth: { type: 'continuous' },
+        scaling: { min: 1, max: 6 }
+      },
+      physics: {
+        stabilization: { iterations: 200 },
+        barnesHut: {
+          gravitationalConstant: -18000,
+          springLength: 130,
+          springConstant: 0.04
+        }
+      },
+      interaction: {
+        tooltipDelay: 100,
+        hover: true
+      }
+    };
+    var network = new vis.Network(container, data, options);
+  </script>
+<!-- agroscope-i18n: en; traducido desde red_actores_multicapa.html --><a class="agroscope-i18n-volver" translate="no" lang="es" hreflang="es" href="../../../demo/diario/red_actores_multicapa.html" style="position:fixed;right:12px;bottom:12px;z-index:2147483000;padding:6px 12px;border-radius:999px;background:#fff;color:#3f5139;border:1px solid #c8d5c0;font:600 12px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12)">Versión en español</a><style>@media print{.agroscope-i18n-volver{display:none}}</style></body>
+</html>

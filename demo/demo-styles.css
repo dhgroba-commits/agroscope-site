@@ -114,6 +114,16 @@ a:hover { color: var(--green-light); }
 .back-link svg { transition: transform var(--transition); }
 .back-link:hover svg { transform: translateX(-2px); }
 
+/* --- Selector de idioma --- */
+.topbar-actions { display: flex; align-items: center; gap: 16px; }
+
+.lang-switch { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 100px; }
+.lang-switch a[data-lang] { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 28px; padding: 0 8px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); }
+.lang-switch a[data-lang]:hover { color: var(--green); background: var(--green-bg); }
+.lang-switch a[aria-current="true"] { background: var(--green); color: var(--white); }
+.lang-switch a[aria-current="true"]:hover { background: var(--green); color: var(--white); }
+.lang-switch a:focus-visible { outline: 2px solid var(--green-light); outline-offset: 2px; }
+
 /* --- Demo Index: Nav --- */
 .demo-nav {
   background: var(--white);
@@ -146,6 +156,7 @@ a:hover { color: var(--green-light); }
 }
 
 .nav-right a:hover { color: var(--green); }
+.nav-right a.btn, .nav-right a.btn:hover { color: var(--white); }
 
 /* --- Demo Index: Hero --- */
 .demo-hero {
@@ -172,9 +183,11 @@ a:hover { color: var(--green-light); }
 }
 
 /* --- Demo Cards Grid --- */
+.demo-card-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
 .demo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 28px;
   padding-bottom: 80px;
 }
@@ -400,6 +413,9 @@ a:hover { color: var(--green-light); }
 
   .nav-right { gap: 12px; }
 
+  .topbar-actions { flex: 1; justify-content: space-between; }
+  .lang-switch a[data-lang] { min-height: 32px; min-width: 36px; }
+
   /* Embed area: full-width on mobile to avoid double scroll & horizontal scroll */
   .demo-embed { padding: 0; max-width: 100%; }
   .demo-embed iframe {
@@ -415,9 +431,16 @@ a:hover { color: var(--green-light); }
   .back-link { font-size: 0; }
   .back-link svg { width: 20px; height: 20px; }
   .topbar-center { display: none; }
+  .topbar-actions { flex: 1; justify-content: space-between; }
 }
 
 @media (max-width: 480px) {
+  /* Selector de idioma: que la barra del indice siga entrando en una linea */
+  .nav-right { gap: 8px; flex-wrap: wrap; justify-content: flex-end; flex: 1; }
+  .demo-nav .nav-right a:not([data-lang]) { font-size: 0.8rem; white-space: nowrap; }
+  .demo-nav .nav-right a.btn { padding: 8px 10px !important; }
+  .demo-nav .lang-switch a[data-lang] { min-width: 30px; padding: 0 4px; }
+
   .demo-hero h1 { font-size: 1.4rem; }
   .demo-card { padding: 24px 20px 20px; }
   .container { padding: 0 16px; }

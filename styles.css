@@ -104,12 +104,19 @@ a:hover { color: var(--green-mid); }
 .logo-mark { height: 46px; width: 46px; flex-shrink: 0; }
 .logo-agro  { font-weight: 800; color: var(--green); }
 .logo-scope { font-weight: 700; color: var(--text); }
-.nav-links { display: flex; align-items: center; gap: 1.5rem; }
+.nav-links { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
 .nav-links a { font-size: var(--t-sm); font-weight: 500; color: var(--text-2); }
 .nav-links a:hover { color: var(--green); }
 .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #fff; }
 .nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 0.5rem; background: none; border: none; cursor: pointer; }
 .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+
+/* --- Selector de idioma --- */
+.lang-switch { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 2px; border: 1px solid var(--border-2); border-radius: 100px; }
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 28px; padding: 0 0.5rem; border-radius: 100px; font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em; color: var(--text-2); }
+.lang-switch a:hover { color: var(--green); background: var(--green-light); }
+.lang-switch a[aria-current="true"] { background: var(--green); color: #fff; }
+.lang-switch a:focus-visible { outline: 2px solid var(--amber-dark); outline-offset: 2px; }
 
 /* --- Buttons --- */
 .btn {
@@ -384,6 +391,22 @@ a:hover { color: var(--green-mid); }
   .val-auc-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Selector de idioma: compactar el nav donde no entra completo */
+@media (min-width: 769px) and (max-width: 900px) {
+  .nav-inner { gap: 0.75rem; }
+  .nav .logo-mark { height: 38px; width: 38px; }
+  .nav-links { gap: 0.65rem; }
+  .nav-links a { font-size: 0.8rem; }
+  .nav-links a.btn-sm { padding-inline: 0.7rem; }
+  .lang-switch a { min-width: 30px; padding: 0 0.3rem; }
+}
+@media (max-width: 380px) {
+  .nav-inner { gap: 0.5rem; }
+  .nav .logo { font-size: 1.15rem; gap: 6px; }
+  .nav .logo-mark { height: 36px; width: 36px; }
+  .lang-switch a { min-width: 32px; padding: 0 0.3rem; }
+}
+
 @media (max-width: 768px) {
   .hero-inner    { grid-template-columns: 1fr; }
   .scope-rung.sr2 { margin-left: 0.75rem; }
@@ -407,6 +430,8 @@ a:hover { color: var(--green-mid); }
   .nav-links.open { display: flex; }
   .nav-links a { font-size: var(--t-lg); padding: 0.5rem 0; }
   .nav-toggle { display: flex; }
+  .lang-switch { margin-left: auto; }
+  .lang-switch a { min-height: 32px; min-width: 36px; }
   .problem-num { font-size: 1.75rem; width: 2.5rem; }
   .val-title { font-size: clamp(2rem, 7vw, 3.25rem); }
 }

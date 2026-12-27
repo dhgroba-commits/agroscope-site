@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><link rel="alternate" hreflang="es" href="https://www.agroscope.com.ar/demo/temas/plagas/"><link rel="alternate" hreflang="en" href="https://www.agroscope.com.ar/en/demo/temas/plagas/"><link rel="alternate" hreflang="x-default" href="https://www.agroscope.com.ar/demo/temas/plagas/"><script src="../../../lang.js"></script><title>AgroScope, Plagas</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>if(!window.agroscopeLangRedirect){
+const K='agroscope-ver',vale=v=>v==='web'||v==='movil'?v:'',u=new URL(location.href),pedida=vale(u.searchParams.get('ver')||'');
+let elegida=pedida;
+try{if(pedida)sessionStorage.setItem(K,pedida);else elegida=vale(sessionStorage.getItem(K)||'');if(pedida&&''){u.searchParams.delete('ver');history.replaceState(null,'',u)}}catch(e){}
+const va=elegida||(innerWidth<760||Math.min(screen.width,screen.height)<600?'movil':'web');
+if(va!=='')location.replace(va+'.html'+(pedida?'?ver='+pedida:''));
+}</script></head><body><h1>AgroScope, Plagas</h1><p><a href="web.html?ver=web">Versión web</a> · <a href="movil.html?ver=movil">Versión celular</a></p></body></html>

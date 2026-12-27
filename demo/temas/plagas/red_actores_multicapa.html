@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Relaciones entre los principales actores — plagas</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1em; }
+    #mynetwork { width: 100%; height: 800px; border: 1px solid lightgray; }
+    .info { color: #666; font-size: 0.9em; margin-bottom: 0.5em; }
+    .leyenda { font-size: 0.95em; margin-bottom: 1em; }
+    div.vis-tooltip { white-space: pre-line; }
+  </style>
+  <script type="text/javascript"
+    src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;color:#3a4a3c;margin:0 0 8px 0">Relaciones entre los principales actores — plagas</h1>
+  <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6e7c68;margin:0 0 10px 0;max-width:760px">Cada nodo es un actor del d&iacute;a; las l&iacute;neas conectan a quienes aparecen juntos en las noticias. El color y grosor indican qu&eacute; tan relacionados est&aacute;n y si hay tensi&oacute;n entre ellos.</p>
+  <p class="info">17 actores · 26 relaciones. El grosor de la línea indica cuántas veces se repite la relación.</p>
+  <p class="leyenda"><span style="color:#e74c3c">&#9632;</span> Uno actúa sobre el otro (26 dibujadas / 607 detectadas)</p>
+  <div id="mynetwork"></div>
+  <script type="text/javascript">
+    var nodes = new vis.DataSet([
+  {
+    "id": 0,
+    "label": "SENASA",
+    "value": 23,
+    "title": "SENASA\nGrado: 23"
+  },
+  {
+    "id": 1,
+    "label": "INTA",
+    "value": 22,
+    "title": "INTA\nGrado: 22"
+  },
+  {
+    "id": 2,
+    "label": "CORDOBA",
+    "value": 21,
+    "title": "CORDOBA\nGrado: 21"
+  },
+  {
+    "id": 3,
+    "label": "MAIZ",
+    "value": 19,
+    "title": "MAIZ\nGrado: 19"
+  },
+  {
+    "id": 4,
+    "label": "SOJA",
+    "value": 18,
+    "title": "SOJA\nGrado: 18"
+  },
+  {
+    "id": 5,
+    "label": "ARGENTINA",
+    "value": 17,
+    "title": "ARGENTINA\nGrado: 17"
+  },
+  {
+    "id": 6,
+    "label": "NINO",
+    "value": 13,
+    "title": "NINO\nGrado: 13"
+  },
+  {
+    "id": 7,
+    "label": "DALBULUS MAIDIS",
+    "value": 12,
+    "title": "DALBULUS MAIDIS\nGrado: 12"
+  },
+  {
+    "id": 8,
+    "label": "CAMPO",
+    "value": 11,
+    "title": "CAMPO\nGrado: 11"
+  },
+  {
+    "id": 9,
+    "label": "TECNICOS DEL INTA CERES",
+    "value": 11,
+    "title": "TECNICOS DEL INTA CERES\nGrado: 11"
+  },
+  {
+    "id": 10,
+    "label": "BUENOS AIRES",
+    "value": 9,
+    "title": "BUENOS AIRES\nGrado: 9"
+  },
+  {
+    "id": 11,
+    "label": "SANTA FE",
+    "value": 9,
+    "title": "SANTA FE\nGrado: 9"
+  },
+  {
+    "id": 12,
+    "label": "BOLSA DE COMERCIO DE ROSARIO",
+    "value": 8,
+    "title": "BOLSA DE COMERCIO DE ROSARIO\nGrado: 8"
+  },
+  {
+    "id": 13,
+    "label": "FRENTE",
+    "value": 8,
+    "title": "FRENTE\nGrado: 8"
+  },
+  {
+    "id": 14,
+    "label": "NEA",
+    "value": 7,
+    "title": "NEA\nGrado: 7"
+  },
+  {
+    "id": 15,
+    "label": "RINDES",
+    "value": 7,
+    "title": "RINDES\nGrado: 7"
+  },
+  {
+    "id": 16,
+    "label": "AAPRESID",
+    "value": 7,
+    "title": "AAPRESID\nGrado: 7"
+  }
+]);
+    var edges = new vis.DataSet([
+  {
+    "from": 0,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SENASA → evaluar → CORDOBA"
+  },
+  {
+    "from": 0,
+    "to": 5,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SENASA → declarar → ARGENTINA"
+  },
+  {
+    "from": 1,
+    "to": 2,
+    "value": 2.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "INTA → acompañar → CORDOBA"
+  },
+  {
+    "from": 1,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "INTA → brindar → NINO"
+  },
+  {
+    "from": 1,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "INTA → evaluar → CAMPO"
+  },
+  {
+    "from": 1,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "INTA → organizar → CAMPO"
+  },
+  {
+    "from": 1,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "INTA → descartar → FRENTE"
+  },
+  {
+    "from": 2,
+    "to": 3,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "CORDOBA → sembrar → MAIZ"
+  },
+  {
+    "from": 3,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → retroceder → CORDOBA"
+  },
+  {
+    "from": 3,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → volver → CORDOBA"
+  },
+  {
+    "from": 3,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → dejar → SOJA"
+  },
+  {
+    "from": 3,
+    "to": 7,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → atravesar → DALBULUS MAIDIS"
+  },
+  {
+    "from": 3,
+    "to": 10,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "MAIZ → alcanzar → BUENOS AIRES"
+  },
+  {
+    "from": 4,
+    "to": 6,
+    "value": 2.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOJA → comenzar → NINO"
+  },
+  {
+    "from": 4,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOJA → ajustar → NINO"
+  },
+  {
+    "from": 4,
+    "to": 6,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOJA → ganar → NINO"
+  },
+  {
+    "from": 4,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "SOJA → avanzar → FRENTE"
+  },
+  {
+    "from": 5,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "ARGENTINA → lograr → SOJA"
+  },
+  {
+    "from": 6,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "NINO → modificar → CORDOBA"
+  },
+  {
+    "from": 6,
+    "to": 4,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "NINO → mejorar → SOJA"
+  },
+  {
+    "from": 7,
+    "to": 14,
+    "value": 4.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "DALBULUS MAIDIS → aumentar → NEA"
+  },
+  {
+    "from": 9,
+    "to": 12,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "TECNICOS → detectar → BOLSA DE COMERCIO"
+  },
+  {
+    "from": 9,
+    "to": 13,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "TECNICOS → recomendar → FRENTE"
+  },
+  {
+    "from": 10,
+    "to": 2,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BUENOS AIRES → volver → CORDOBA"
+  },
+  {
+    "from": 10,
+    "to": 15,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BUENOS AIRES → volver → RINDES"
+  },
+  {
+    "from": 12,
+    "to": 8,
+    "value": 1.0,
+    "color": {
+      "color": "#e74c3c"
+    },
+    "arrows": "to",
+    "title": "BOLSA DE COMERCIO DE ROSARIO → calcular → CAMPO"
+  }
+]);
+    var container = document.getElementById('mynetwork');
+    var data = { nodes: nodes, edges: edges };
+    var options = {
+      nodes: {
+        shape: 'dot',
+        scaling: { min: 8, max: 45 },
+        font: { size: 13, face: 'arial' }
+      },
+      edges: {
+        smooth: { type: 'continuous' },
+        scaling: { min: 1, max: 6 }
+      },
+      physics: {
+        stabilization: { iterations: 200 },
+        barnesHut: {
+          gravitationalConstant: -18000,
+          springLength: 130,
+          springConstant: 0.04
+        }
+      },
+      interaction: {
+        tooltipDelay: 100,
+        hover: true
+      }
+    };
+    var network = new vis.Network(container, data, options);
+  </script>
+</body>
+</html>
